@@ -12,25 +12,31 @@
 ### 0.2 全局通用切面与基础中间件
 - [x] 创建 `apps/api/src/transform/transform.interceptor.ts`，统一响应格式为 `{ code: 200, message: "success", data }`并在 `AppModule` 注册为 `APP_INTERCEPTOR`
 - [x] 创建 `apps/api/src/http-exception/http-exception.filter.ts`，统一处理 HTTP 异常并展开校验提示，在 `AppModule` 注册为 `APP_FILTER`
-- [ ] 安装 `zod` 与 `nestjs-zod`，在 `main.ts` 中全局挂载 `new ZodValidationPipe()` 开启强类型入参校验
+- [x] 安装 `zod` 与 `nestjs-zod`，在 `AppModule` 中注册为 `APP_PIPE` 开启强类型入参校验
+- [x] 安装 `@nestjs/config`，在 `AppModule` 中注册为全局配置模块
+- [x] 安装并配置 `nestjs-cls`，在 `AppModule` 中开启全链路请求上下文
 - [ ] 集成 `nestjs-pino` 极速结构化日志，并与 `nestjs-cls` 联动自动为每行日志注入 `reqId` 与 `userId`
-- [ ] 安装 `@nestjs/config`，结合 Zod Schema 强校验环境变量有效性（`DATABASE_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `PORT`）
 - [ ] 安装并配置 `@nestjs/swagger`，启用 `patchNestjsSwagger()` 实现基于 Zod DTO 的自动化 OpenAPI 文档生成
 - [ ] （可选契约层）引入 `@ts-rest`，基于 Zod Schema 导出端到端类型契约，供后续前端/原型直接零冗余调用
+
+### 0.3 封装全局 Redis 模块与存储清理
+- [ ] 在 `docker-compose.yml` 中编排 Redis 服务，配置端口与持久化
+- [ ] 安装 `ioredis`，在 `apps/api/src/redis/` 封装全局 `RedisModule` 与 `RedisService`（挂载生命周期）并在 `AppModule` 引入
+- [ ] 从 `schema.prisma` 移除无用会话表 `SysRefreshToken`，同步更新数据库并重新生成 Prisma 客户端
 
 ---
 
 ## 阶段 1：用户认证与会话模块 (AuthModule)
 
 ### 1.1 依赖安装与请求上下文 (CLS)
-- [ ] 安装 `@nestjs/jwt`、`bcryptjs`、`@types/bcryptjs`、`nestjs-cls`
-- [ ] 在 `AppModule` 引入 `ClsModule.forRoot({ global: true, middleware: { mount: true } })`，配置全链路上下文透传
-- [ ] 基于 `nestjs-zod` 编写认证 Schema 与 DTO（`RegisterDto`、`LoginDto`）
+- [x] 安装 `@nestjs/jwt`、`bcryptjs`、`@types/bcryptjs`、`nestjs-cls`
+- [x] 在 `AppModule` 引入 `ClsModule.forRoot({ global: true, middleware: { mount: true } })`，配置全链路上下文透传
+- [x] 基于 `nestjs-zod` 编写认证 Schema 与 DTO（`AuthDto`）
 
-### 1.2 认证接口实现（登录即注册一体化，双 Token 轮转）
-- [ ] `POST /api/auth/login`：用户登录与自动注册一体化（若未注册则加盐哈希入库，若已注册则核验密码），签发双 Token（Access Token 15 分钟，Refresh Token 7 天），哈希存储 Refresh Token 至 `sys_refresh_token` 表
-- [ ] `POST /api/auth/refresh`：无感刷新，校验旧 Refresh Token，生成新双 Token 轮转更新数据库
-- [ ] `POST /api/auth/logout`：用户登出，撤销/删除当前设备的 Refresh Token 记录
+### 1.2 认证接口实现（登录即注册一体化，Redis 托管会话）
+- [ ] `POST /api/auth/login`：用户登录与自动注册一体化（若未注册则加盐哈希入库，若已注册则核验密码），签发双 Token（Access Token 15 分钟，Refresh Token 7 天），将 Refresh Token 存入 Redis 并设置 7 天 TTL 自动过期
+- [ ] `POST /api/auth/refresh`：无感刷新，校验 Redis 中旧 Refresh Token，生成新双 Token 轮转更新 Redis（刷新 TTL）
+- [ ] `POST /api/auth/logout`：用户登出，物理删除 Redis 中的 Refresh Token 键值
 
 ### 1.3 原生鉴权守卫与装饰器（零 Passport 冗余）
 - [ ] 创建 `apps/api/src/common/guards/jwt-auth.guard.ts`，自签自验 JWT，将 `userId` 写入 CLS 上下文与请求对象，全局挂载为 `APP_GUARD`
