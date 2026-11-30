@@ -59,13 +59,13 @@ erDiagram
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `id` | `uuid` | NO | `gen_random_uuid()` | 用户ID |
-| `email` | `text` | NO | - | 用户邮箱 |
+| `phone` | `text` | NO | - | 用户手机号 |
 | `password_hash` | `text` | NO | - | 加密密码 |
 | `name` | `text` | YES | - | 用户昵称 |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
 | `updated_at` | `timestamptz` | NO | `now()` | 更新时间 |
 
-- **约束**：`UNIQUE(email)`
+- **约束**：`UNIQUE(phone)`
 
 #### 1.2 `sys_refresh_token` 刷新令牌表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |

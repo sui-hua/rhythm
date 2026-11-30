@@ -7,39 +7,27 @@
 
 ## 1. 认证与用户模块 (`/api/auth`)
 
-### 1.1 用户注册
-- **POST** `/api/auth/register`
+### 1.1 用户登录 / 自动注册一体化
+- **POST** `/api/auth/login`
 - **公开接口**
+- **业务说明**：输入手机号与密码，若手机号未注册则自动完成注册并登录；若已注册则校验密码。
 - **请求体**：
   ```json
   {
-    "email": "user@example.com",
-    "password": "Password123!",
-    "name": "用户昵称"
+    "phone": "13800138000",
+    "password": "Password123!"
   }
   ```
-- **响应** (201)：
+- **响应** (200)：
   ```json
   {
-    "user": { "id": "uuid", "email": "user@example.com", "name": "用户昵称" },
+    "user": { "id": "uuid", "phone": "13800138000", "name": null },
     "accessToken": "jwt_token",
     "refreshToken": "refresh_token"
   }
   ```
 
-### 1.2 账号密码登录
-- **POST** `/api/auth/login`
-- **公开接口**
-- **请求体**：
-  ```json
-  {
-    "email": "user@example.com",
-    "password": "Password123!"
-  }
-  ```
-- **响应** (200)：同注册返回
-
-### 1.3 双 Token 刷新凭证
+### 1.2 双 Token 刷新凭证
 - **POST** `/api/auth/refresh`
 - **公开接口**
 - **请求体**：
@@ -56,18 +44,18 @@
   }
   ```
 
-### 1.4 退出登录
+### 1.3 退出登录
 - **POST** `/api/auth/logout`
 - **请求体**：`{ "refreshToken": "refresh_token" }`
 - **响应** (200)：`{ "success": true }`
 
-### 1.5 当前登录用户信息
+### 1.4 当前登录用户信息
 - **GET** `/api/auth/me`
 - **响应** (200)：
   ```json
   {
     "id": "uuid",
-    "email": "user@example.com",
+    "phone": "13800138000",
     "name": "用户昵称",
     "createdAt": "2026-05-11T00:00:00.000Z"
   }
