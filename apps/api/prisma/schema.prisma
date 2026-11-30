@@ -10,7 +10,7 @@ datasource db {
 /// 用户
 model SysUser {
   id              String            @id @default(uuid()) @db.Uuid
-  email           String            @unique
+  phone           String            @unique
   passwordHash    String            @map("password_hash")
   name            String?
   createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz
