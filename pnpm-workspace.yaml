@@ -5,6 +5,7 @@ packages:
 # sharp / unrs-resolver 的原生构建脚本不执行，避免 CI 与本地环境差异
 allowBuilds:
   '@prisma/engines': true
+  '@scarf/scarf': true
   '@swc/core': true
   esbuild: true
   prisma: true
