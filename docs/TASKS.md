@@ -16,12 +16,12 @@
 - [x] 安装 `@nestjs/config`，在 `AppModule` 中注册为全局配置模块
 - [x] 安装并配置 `nestjs-cls`，在 `AppModule` 中开启全链路请求上下文
 - [ ] 集成 `nestjs-pino` 极速结构化日志，并与 `nestjs-cls` 联动自动为每行日志注入 `reqId` 与 `userId`
-- [ ] 安装并配置 `@nestjs/swagger`，启用 `patchNestjsSwagger()` 实现基于 Zod DTO 的自动化 OpenAPI 文档生成
+- [x] 安装并配置 `@nestjs/swagger`，启用 `patchNestjsSwagger()` 实现基于 Zod DTO 的自动化 OpenAPI 文档生成
 - [ ] （可选契约层）引入 `@ts-rest`，基于 Zod Schema 导出端到端类型契约，供后续前端/原型直接零冗余调用
 
 ### 0.3 封装全局 Redis 模块与存储清理
-- [ ] 在 `docker-compose.yml` 中编排 Redis 服务，配置端口与持久化
-- [ ] 安装 `ioredis`，在 `apps/api/src/redis/` 封装全局 `RedisModule` 与 `RedisService`（挂载生命周期）并在 `AppModule` 引入
+- [x] 在 `docker-compose.yml` 中编排 Redis 服务，配置端口与持久化
+- [x] 安装 `ioredis`，在 `apps/api/src/redis/` 封装全局 `RedisModule` 与 `RedisService`（挂载生命周期）并在 `AppModule` 引入
 - [ ] 从 `schema.prisma` 移除无用会话表 `SysRefreshToken`，同步更新数据库并重新生成 Prisma 客户端
 
 ---
