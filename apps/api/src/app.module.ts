@@ -7,6 +7,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
 import { AuthModule } from './auth/auth.module.js';
 import { ClsModule } from 'nestjs-cls';
 import { ConfigModule } from '@nestjs/config';
+import { RedisModule } from './redis/redis.module.js';
 
 @Module({
   imports: [
@@ -16,7 +17,9 @@ import { ConfigModule } from '@nestjs/config';
     ClsModule.forRoot({
       global: true,
       middleware: { mount: true },
-    })],
+    }),
+    RedisModule
+  ],
   controllers: [],
   providers: [
     // 异常拦截过滤器
