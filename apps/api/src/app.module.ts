@@ -8,12 +8,16 @@ import { AuthModule } from './auth/auth.module.js';
 import { ClsModule } from 'nestjs-cls';
 import { ConfigModule } from '@nestjs/config';
 import { RedisModule } from './redis/redis.module.js';
+import { envSchema } from './config/env.schema.js';
 
 @Module({
   imports: [
     PrismaModule,
     AuthModule,
-    ConfigModule.forRoot({ isGlobal: true }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validationSchema: envSchema
+    }),
     ClsModule.forRoot({
       global: true,
       middleware: { mount: true },
