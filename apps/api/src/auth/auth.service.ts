@@ -4,10 +4,9 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { AuthDto } from './dto/auth.dto.js';
 import bcrypt from 'bcryptjs';
 import { ConfigService } from '@nestjs/config';
-import type { StringValue } from 'ms';
 import { RedisService } from '../redis/redis.service.js';
-import ms from 'ms';
 import { REDIS_KEYS } from '../redis/redis.keys.js';
+import { Env } from '../config/env.schema.js';
 
 
 @Injectable()
@@ -52,13 +51,14 @@ export class AuthService {
     // 生成 tokens
     const [accessToken, refreshToken] = await this.generateTokens({ sub: user.id })
 
+    // refresh_token 存入 redis
     await this.redis.set(
       REDIS_KEYS.REFRESH_TOKEN(user.id),
       refreshToken,
-      ms(this.config.getOrThrow<StringValue>('JWT_REFRESH_EXPIRES_IN'))
+      this.config.getOrThrow('JWT_REFRESH_EXPIRES_IN')
     )
 
-    return {accessToken, refreshToken};
+    return { accessToken, refreshToken };
   }
 
   /**
@@ -71,14 +71,14 @@ export class AuthService {
       // access token
       this.jwt.signAsync(
         payload, {
-        secret: this.config.getOrThrow<string>('JWT_ACCESS_SECRET'),
-        expiresIn: this.config.getOrThrow<StringValue>('JWT_ACCESS_EXPIRES_IN')
+        secret: this.config.getOrThrow('JWT_ACCESS_SECRET'),
+        expiresIn: this.config.getOrThrow('JWT_ACCESS_EXPIRES_IN')
       }),
       // refresh token
       this.jwt.signAsync(
         payload, {
-        secret: this.config.getOrThrow<string>('JWT_REFRESH_SECRET'),
-        expiresIn: this.config.getOrThrow<StringValue>('JWT_REFRESH_EXPIRES_IN')
+        secret: this.config.getOrThrow('JWT_REFRESH_SECRET'),
+        expiresIn: this.config.getOrThrow('JWT_REFRESH_EXPIRES_IN')
       }),
     ]);
     return [accessToken, refreshToken]
