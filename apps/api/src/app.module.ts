@@ -4,9 +4,9 @@ import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
-    // 公共配置
+    // 公共模块
     CommonModule,
-    // 认证
+    // 认证模块
     AuthModule
   ],
 })
