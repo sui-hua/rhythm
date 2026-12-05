@@ -1,12 +1,12 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { AuthDto } from './dto/auth.dto.js';
+import { LoginDto } from './dto/login.dto.js';
 import bcrypt from 'bcryptjs';
 import { ConfigService } from '@nestjs/config';
 import { RedisService } from '../redis/redis.service.js';
 import { REDIS_KEYS } from '../redis/redis.keys.js';
-import { RefreshDto } from './dto/refresh.dto.js';
+import { RefreshTokenDto } from './dto/refresh-token.dto.js';
 import type { TokenPayload } from './types/token-payload.js';
 
 
@@ -25,18 +25,18 @@ export class AuthService {
    * @param dto 
    * @returns 
    */
-  async login(authDto: AuthDto) {
+  async login(loginDto: LoginDto) {
     // 根据手机号查询用户
     let user = await this.prisma.sysUser.findUnique({
       where: {
-        phone: authDto.phone
+        phone: loginDto.phone
       }
     })
 
     // 判断用户是否存在
     if (user) {
       // 用户存在
-      const isPasswordValid = await bcrypt.compare(authDto.password, user.passwordHash)
+      const isPasswordValid = await bcrypt.compare(loginDto.password, user.passwordHash)
 
       // 校验密码
       if (!isPasswordValid) {
@@ -44,12 +44,12 @@ export class AuthService {
       }
     } else {
       // 用户不存在
-      const passwordHash = await bcrypt.hash(authDto.password, 10)
+      const passwordHash = await bcrypt.hash(loginDto.password, 10)
 
       // 创建用户
       user = await this.prisma.sysUser.create({
         data: {
-          phone: authDto.phone,
+          phone: loginDto.phone,
           passwordHash
         }
       })
@@ -61,10 +61,10 @@ export class AuthService {
   /**
    * 刷新token
    */
-  async refresh(refreshDto: RefreshDto) {
+  async refresh(refreshTokenDto: RefreshTokenDto) {
     let payload: TokenPayload;
     try {
-      payload = await this.jwt.verifyAsync<TokenPayload>(refreshDto.refreshToken, {
+      payload = await this.jwt.verifyAsync<TokenPayload>(refreshTokenDto.refreshToken, {
         secret: this.config.getOrThrow('JWT_REFRESH_SECRET')
       })
     } catch {
@@ -73,7 +73,7 @@ export class AuthService {
 
     const storedRefreshToken = await this.redis.get(REDIS_KEYS.REFRESH_TOKEN(payload.sub))
 
-    if (refreshDto.refreshToken !== storedRefreshToken) {
+    if (refreshTokenDto.refreshToken !== storedRefreshToken) {
       throw new UnauthorizedException('登录已失效')
     }
 
