@@ -36,7 +36,7 @@
 ### 1.2 认证接口实现（登录即注册一体化，Redis 托管会话）
 - [x] `POST /api/auth/login`：登录与自动注册（未注册则加盐哈希入库，已注册则核验密码），签发双 Token，将 Refresh Token 存入 Redis 并设置 TTL 自动过期
 - [x] `POST /api/auth/refresh`：无感刷新，校验 Redis 中旧 Refresh Token，生成新双 Token 轮转更新 Redis（刷新 TTL）
-- [ ] `POST /api/auth/logout`：退出登录，校验后删除 Redis 中当前会话对应的 Refresh Token
+- [x] `POST /api/auth/logout`：退出登录，校验后删除 Redis 中当前会话对应的 Refresh Token
 
 ### 1.3 原生鉴权守卫与装饰器（零 Passport 冗余）
 - [ ] 创建 `apps/api/src/common/guards/jwt-auth.guard.ts`，自签自验 JWT，将 `userId` 写入 CLS 上下文与请求对象，全局挂载为 `APP_GUARD`
