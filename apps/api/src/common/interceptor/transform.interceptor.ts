@@ -15,7 +15,7 @@ export class TransformInterceptor<T> implements NestInterceptor<T, ApiResponse<T
       .pipe(map((data) => ({
         code: 200,
         message: 'success',
-        data: data
+        data: data ?? null
       })))
   }
 }
