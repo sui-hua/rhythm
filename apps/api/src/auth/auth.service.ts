@@ -22,8 +22,6 @@ export class AuthService {
 
   /**
    * 登录
-   * @param dto 
-   * @returns 
    */
   async login(loginDto: LoginDto) {
     // 根据手机号查询用户
@@ -33,28 +31,22 @@ export class AuthService {
       }
     })
 
-    // 判断用户是否存在
-    if (user) {
-      // 用户存在
-      const isPasswordValid = await bcrypt.compare(loginDto.password, user.passwordHash)
-
-      // 校验密码
-      if (!isPasswordValid) {
-        throw new UnauthorizedException('手机号或密码错误')
-      }
-    } else {
-      // 用户不存在
-      const passwordHash = await bcrypt.hash(loginDto.password, 10)
-
+    // 判断用户不存在
+    if (!user) {
       // 创建用户
-      user = await this.prisma.sysUser.create({
-        data: {
-          phone: loginDto.phone,
-          passwordHash
-        }
-      })
+      user = await this.register(loginDto.phone, loginDto.password)
+
+      // 签发token
+      return this.issueTokens({ sub: user.id })
     }
 
+    // 校验密码
+    const isPasswordValid = await bcrypt.compare(loginDto.password, user.passwordHash)
+    if (!isPasswordValid) {
+      throw new UnauthorizedException('手机号或密码错误')
+    }
+
+    // 签发token
     return this.issueTokens({ sub: user.id })
   }
 
@@ -62,22 +54,51 @@ export class AuthService {
    * 刷新token
    */
   async refresh(refreshTokenDto: RefreshTokenDto) {
-    let payload: TokenPayload;
-    try {
-      payload = await this.jwt.verifyAsync<TokenPayload>(refreshTokenDto.refreshToken, {
-        secret: this.config.getOrThrow('JWT_REFRESH_SECRET')
-      })
-    } catch {
-      throw new UnauthorizedException('登录已失效')
-    }
+    // 校验 解析refresh token 
+    const payload = await this.verifyRefreshToken(refreshTokenDto.refreshToken)
+      .catch(() => { throw new UnauthorizedException('登录已失效') });
 
+    // 从redis 拿出 refresh token
     const storedRefreshToken = await this.redis.get(REDIS_KEYS.REFRESH_TOKEN(payload.sub))
 
+    // 判断 refresh token是否相等
     if (refreshTokenDto.refreshToken !== storedRefreshToken) {
       throw new UnauthorizedException('登录已失效')
     }
 
+    // 签发token
     return this.issueTokens({ sub: payload.sub });
+  }
+
+  /**
+   * 登出
+   */
+  async logout(refreshTokenDto: RefreshTokenDto) {
+    // 校验 解析refresh token 如果过期直接返回
+    const payload = await this.verifyRefreshToken(refreshTokenDto.refreshToken).catch(() => null);
+    if (!payload) return;
+
+    // 从redis 拿出 refresh token
+    const storedRefreshToken = await this.redis.get(REDIS_KEYS.REFRESH_TOKEN(payload.sub))
+
+    // 判断 refresh token 相等
+    if (storedRefreshToken === refreshTokenDto.refreshToken) {
+      // 清理 redis refresh token
+      await this.redis.del(REDIS_KEYS.REFRESH_TOKEN(payload.sub))
+    }
+  }
+
+  /**
+   * 注册
+   * @param phone 
+   * @param password 
+   * @returns 
+   */
+  private async register(phone: string, password: string) {
+    const passwordHash = await bcrypt.hash(password, 10);
+    return this.prisma.sysUser.create({
+      data: { phone, passwordHash },
+    });
   }
 
   /**
@@ -111,5 +132,16 @@ export class AuthService {
     )
 
     return { accessToken, refreshToken }
+  }
+
+  /**
+   * 校验 RefreshToken
+   * @param refreshToken 
+   * @returns 
+   */
+  private verifyRefreshToken(refreshToken: string) {
+    return this.jwt.verifyAsync<TokenPayload>(refreshToken, {
+      secret: this.config.getOrThrow('JWT_REFRESH_SECRET'),
+    });
   }
 }

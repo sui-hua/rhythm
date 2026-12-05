@@ -17,4 +17,8 @@ export class AuthController {
     return this.authService.refresh(refreshTokenDto)
   }
 
+  @Post('logout')
+  logout(@Body() refreshTokenDto: RefreshTokenDto) {
+    return this.authService.logout(refreshTokenDto)
+  }
 }
