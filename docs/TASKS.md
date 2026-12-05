@@ -35,7 +35,7 @@
 
 ### 1.2 认证接口实现（登录即注册一体化，Redis 托管会话）
 - [x] `POST /api/auth/login`：用户登录与自动注册一体化（若未注册则加盐哈希入库，若已注册则核验密码），签发双 Token（Access Token 15 分钟，Refresh Token 7 天），将 Refresh Token 存入 Redis 并设置 7 天 TTL 自动过期
-- [ ] `POST /api/auth/refresh`：无感刷新，校验 Redis 中旧 Refresh Token，生成新双 Token 轮转更新 Redis（刷新 TTL）
+- [x] `POST /api/auth/refresh`：无感刷新，校验 Redis 中旧 Refresh Token，生成新双 Token 轮转更新 Redis（刷新 TTL）
 - [ ] `POST /api/auth/logout`：用户登出，物理删除 Redis 中的 Refresh Token 键值
 
 ### 1.3 原生鉴权守卫与装饰器（零 Passport 冗余）
