@@ -13,17 +13,17 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   onModuleInit() {
     this.redis = new Redis(this.config.getOrThrow<string>('REDIS_URL'));
     this.redis.on('connect', () => {
-      this.logger.log('[Redis] 连接成功');
+      this.logger.log('Redis 连接成功');
     });
 
     this.redis.on('error', (err) => {
-      this.logger.error(`[Redis] 连接异常: ${err.message}`);
+      this.logger.error(`Redis 连接异常: ${err.message}`);
     });
   }
 
   async onModuleDestroy() {
     await this.redis.quit()
-    this.logger.log('[Redis] 连接关闭')
+    this.logger.log('Redis 连接关闭')
   }
 
   async set(key: string, value: string, expiresInSeconds?: number): Promise<void> {
