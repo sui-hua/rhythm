@@ -67,21 +67,9 @@ erDiagram
 
 - **约束**：`UNIQUE(phone)`
 
-#### 1.2 `sys_refresh_token` 刷新令牌表
-| 列名 | 类型 | 可空 | 默认值 | 说明 |
-| :--- | :--- | :---: | :--- | :--- |
-| `id` | `uuid` | NO | `gen_random_uuid()` | 令牌ID |
-| `user_id` | `uuid` | NO | - | 用户ID |
-| `token_hash` | `text` | NO | - | 刷新令牌哈希 |
-| `expires_at` | `timestamptz` | NO | - | 过期时间 |
-| `revoked_at` | `timestamptz` | YES | - | 吊销时间 |
-| `created_at` | `timestamptz` | NO | `now()` | 签发时间 |
-
-- **约束**：`FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`, `UNIQUE(token_hash)`
-
 ---
 
-### 2. 时序与待办模块
+### 2. 任务模块
 
 #### 2.1 `task` 任务表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
@@ -104,7 +92,7 @@ erDiagram
 
 ---
 
-### 3. 习惯与打卡模块
+### 3. 习惯模块
 
 #### 3.1 `habit` 习惯表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
@@ -138,7 +126,7 @@ erDiagram
 
 ---
 
-### 4. 分类与目标拆解模块
+### 4. 分类模块
 
 #### 4.1 `category` 分类表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
@@ -152,7 +140,9 @@ erDiagram
 
 - **约束**：`FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`, `UNIQUE(user_id, name)`
 
-#### 4.2 `goal` 目标表
+### 5. 目标模块
+
+#### 5.1 `goal` 目标表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `id` | `uuid` | NO | `gen_random_uuid()` | 目标ID |
@@ -174,7 +164,7 @@ erDiagram
 - **约束**：`FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`, `FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE SET NULL`
 - **索引**：`INDEX(user_id, status)`
 
-#### 4.3 `goal_month` 月度目标表
+#### 5.2 `goal_month` 月度目标表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `id` | `uuid` | NO | `gen_random_uuid()` | 月度目标ID |
@@ -193,7 +183,7 @@ erDiagram
 - **约束**：`FOREIGN KEY (goal_id) REFERENCES goal(id) ON DELETE CASCADE`, `FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`
 - **索引**：`INDEX(goal_id)`、`INDEX(user_id)`
 
-#### 4.4 `goal_day` 日度目标表
+#### 5.3 `goal_day` 日度目标表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `id` | `uuid` | NO | `gen_random_uuid()` | 日度目标ID |
@@ -214,9 +204,9 @@ erDiagram
 
 ---
 
-### 5. 复盘总结模块
+### 6. 总结模块
 
-#### 5.1 `summary` 总结表
+#### 6.1 `summary` 总结表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `id` | `uuid` | NO | `gen_random_uuid()` | 总结ID |
@@ -234,9 +224,9 @@ erDiagram
 
 ---
 
-### 6. 系统报表模块
+### 7. 系统报表模块
 
-#### 6.1 `daily_report_log` 每日报告日志表
+#### 7.1 `daily_report_log` 每日报告日志表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `id` | `uuid` | NO | `gen_random_uuid()` | 日志ID |
