@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:3000
+@phone = 15613073262
+@password = 123456
+
+### 前置：登录
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "phone": "{{phone}}",
+  "password": "{{password}}"
+}
+
+### 登录 - 密码错误
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "phone": "{{phone}}",
+  "password": "123456888"
+}
+
+### 登录 - 参数校验失败
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "phone": "12345",
+  "password": "123"
+}
+
+### 前置：刷新令牌
+# @name refresh
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{login.response.body.data.refreshToken}}"
+}
+
+### 刷新 - 旧令牌已轮转
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{login.response.body.data.refreshToken}}"
+}
+
+### 刷新 - 非法令牌
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "not-a-token"
+}
+
+### 刷新 - 缺失参数
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+}
