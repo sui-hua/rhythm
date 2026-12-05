@@ -22,7 +22,7 @@
 ### 0.3 封装全局 Redis 模块与存储清理
 - [x] 在 `docker-compose.yml` 中编排 Redis 服务，配置端口与持久化
 - [x] 安装 `ioredis`，在 `apps/api/src/redis/` 封装全局 `RedisModule` 与 `RedisService`（挂载生命周期）并在 `AppModule` 引入
-- [ ] 从 `schema.prisma` 移除无用会话表 `SysRefreshToken`，同步更新数据库并重新生成 Prisma 客户端
+- [x] 从 `schema.prisma` 移除无用会话表 `SysRefreshToken`，同步更新数据库并重新生成 Prisma 客户端
 
 ---
 
@@ -34,7 +34,7 @@
 - [x] 基于 `nestjs-zod` 编写认证 Schema 与 DTO（`AuthDto`）
 
 ### 1.2 认证接口实现（登录即注册一体化，Redis 托管会话）
-- [ ] `POST /api/auth/login`：用户登录与自动注册一体化（若未注册则加盐哈希入库，若已注册则核验密码），签发双 Token（Access Token 15 分钟，Refresh Token 7 天），将 Refresh Token 存入 Redis 并设置 7 天 TTL 自动过期
+- [x] `POST /api/auth/login`：用户登录与自动注册一体化（若未注册则加盐哈希入库，若已注册则核验密码），签发双 Token（Access Token 15 分钟，Refresh Token 7 天），将 Refresh Token 存入 Redis 并设置 7 天 TTL 自动过期
 - [ ] `POST /api/auth/refresh`：无感刷新，校验 Redis 中旧 Refresh Token，生成新双 Token 轮转更新 Redis（刷新 TTL）
 - [ ] `POST /api/auth/logout`：用户登出，物理删除 Redis 中的 Refresh Token 键值
 
