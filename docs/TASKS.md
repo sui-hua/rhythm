@@ -39,8 +39,8 @@
 - [x] `POST /api/auth/logout`：退出登录，校验后删除 Redis 中当前会话对应的 Refresh Token
 
 ### 1.3 原生鉴权守卫与装饰器（零 Passport 冗余）
-- [ ] 创建 `apps/api/src/common/guards/jwt-auth.guard.ts`，自签自验 JWT，将 `userId` 写入 CLS 上下文，全局挂载为 `APP_GUARD`
-- [ ] 创建 `apps/api/src/common/decorators/public.decorator.ts`，支持 `@Public()` 豁免登录检查
+- [x] 创建 `apps/api/src/common/guards/jwt-auth.guard.ts`，自签自验 JWT，将 `userId` 写入 CLS 上下文，全局挂载为 `APP_GUARD`
+- [x] 创建 `apps/api/src/common/decorators/public.decorator.ts`，支持 `@Public()` 豁免登录检查
 - [ ] 服务层注入 `UserContextService` 读取 `userId` 识别当前用户
 
 ### 1.4 用户模块 (UserModule)
