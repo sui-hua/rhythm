@@ -7,7 +7,7 @@ import { ConfigService } from '@nestjs/config';
 import { RedisService } from '../redis/redis.service.js';
 import { REDIS_KEYS } from '../redis/redis.keys.js';
 import { RefreshTokenDto } from './dto/refresh-token.dto.js';
-import type { TokenPayload } from './types/token-payload.js';
+import type { TokenPayload } from '../common/types/token-payload.js';
 
 
 @Injectable()
