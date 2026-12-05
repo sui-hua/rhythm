@@ -61,3 +61,11 @@ Content-Type: application/json
 
 {
 }
+
+### 登出 - 非法令牌
+POST {{baseUrl}}/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "not-a-token"
+}

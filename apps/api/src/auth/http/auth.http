@@ -19,3 +19,11 @@ Content-Type: application/json
 {
   "refreshToken": "{{login.response.body.data.refreshToken}}"
 }
+
+### 登出
+POST {{baseUrl}}/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{login.response.body.data.refreshToken}}"
+}
