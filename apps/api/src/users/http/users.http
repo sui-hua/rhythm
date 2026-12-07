@@ -1,0 +1,6 @@
+### 用户信息
+GET {{baseUrl}}/users/profile
+Authorization: Bearer {{token}}
+
+### 未携带令牌
+GET {{baseUrl}}/users/profile
