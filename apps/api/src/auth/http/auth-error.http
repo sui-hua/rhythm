@@ -1,10 +1,9 @@
-@baseUrl = http://localhost:3000
 @phone = 15613073262
 @password = 123456
 
 ### 前置：登录
 # @name login
-POST {{baseUrl}}/api/auth/login
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
@@ -13,7 +12,7 @@ Content-Type: application/json
 }
 
 ### 登录 - 密码错误
-POST {{baseUrl}}/api/auth/login
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
@@ -22,7 +21,7 @@ Content-Type: application/json
 }
 
 ### 登录 - 参数校验失败
-POST {{baseUrl}}/api/auth/login
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
@@ -32,7 +31,7 @@ Content-Type: application/json
 
 ### 前置：刷新令牌
 # @name refresh
-POST {{baseUrl}}/api/auth/refresh
+POST {{baseUrl}}/auth/refresh
 Content-Type: application/json
 
 {
@@ -40,7 +39,7 @@ Content-Type: application/json
 }
 
 ### 刷新 - 旧令牌已轮转
-POST {{baseUrl}}/api/auth/refresh
+POST {{baseUrl}}/auth/refresh
 Content-Type: application/json
 
 {
@@ -48,7 +47,7 @@ Content-Type: application/json
 }
 
 ### 刷新 - 非法令牌
-POST {{baseUrl}}/api/auth/refresh
+POST {{baseUrl}}/auth/refresh
 Content-Type: application/json
 
 {
@@ -56,14 +55,14 @@ Content-Type: application/json
 }
 
 ### 刷新 - 缺失参数
-POST {{baseUrl}}/api/auth/refresh
+POST {{baseUrl}}/auth/refresh
 Content-Type: application/json
 
 {
 }
 
 ### 登出 - 非法令牌
-POST {{baseUrl}}/api/auth/logout
+POST {{baseUrl}}/auth/logout
 Content-Type: application/json
 
 {

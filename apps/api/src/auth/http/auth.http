@@ -1,10 +1,9 @@
-@baseUrl = http://localhost:3000
 @phone = 15613073262
 @password = 123456
 
 ### 登录
 # @name login
-POST {{baseUrl}}/api/auth/login
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
@@ -13,7 +12,7 @@ Content-Type: application/json
 }
 
 ### 刷新Token
-POST {{baseUrl}}/api/auth/refresh
+POST {{baseUrl}}/auth/refresh
 Content-Type: application/json
 
 {
@@ -21,7 +20,7 @@ Content-Type: application/json
 }
 
 ### 登出
-POST {{baseUrl}}/api/auth/logout
+POST {{baseUrl}}/auth/logout
 Content-Type: application/json
 
 {
