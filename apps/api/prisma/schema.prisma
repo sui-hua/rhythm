@@ -28,6 +28,22 @@ model SysUser {
   @@map("sys_user")
 }
 
+/// 分类
+model Category {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  name      String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  user      SysUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goals     Goal[]
+  tasks     Task[]
+
+  @@unique([userId, name])
+  @@map("category")
+}
+
 /// 任务
 model Task {
   id              String    @id @default(uuid()) @db.Uuid
@@ -93,22 +109,6 @@ model HabitLog {
   @@index([habitId, completedAt])
   @@index([userId, completedAt])
   @@map("habit_log")
-}
-
-/// 分类
-model Category {
-  id        String   @id @default(uuid()) @db.Uuid
-  userId    String   @map("user_id") @db.Uuid
-  name      String
-  sortOrder Int      @default(0) @map("sort_order")
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
-  user      SysUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  goals     Goal[]
-  tasks     Task[]
-
-  @@unique([userId, name])
-  @@map("category")
 }
 
 enum GoalStatus {
