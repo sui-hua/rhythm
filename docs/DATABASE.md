@@ -15,7 +15,6 @@ erDiagram
     sys_user ||--o{ summary : "沉淀复盘"
     sys_user ||--o{ daily_report_log : "日志触发"
 
-    category ||--o{ task : "分类归属"
     category ||--o{ goal : "分类归属"
     goal ||--o{ goal_month : "月度战役拆解"
     goal_month ||--o{ goal_day : "日计划落地"
@@ -76,19 +75,16 @@ erDiagram
 | :--- | :--- | :---: | :--- | :--- |
 | `id` | `uuid` | NO | `gen_random_uuid()` | 任务ID |
 | `user_id` | `uuid` | NO | - | 用户ID |
-| `category_id` | `uuid` | YES | - | 分类ID |
 | `title` | `text` | NO | - | 任务名称 |
-| `description` | `text` | YES | - | 任务描述 |
-| `start_time` | `timestamptz` | YES | - | 计划开始时间 |
-| `end_time` | `timestamptz` | YES | - | 计划结束时间 |
-| `actual_start_time`| `timestamptz` | YES | - | 实际开始时间 |
-| `actual_end_time` | `timestamptz` | YES | - | 实际结束时间 |
+| `date` | `date` | NO | - | 所属日期 |
+| `plan_time` | `time without time zone` | NO | - | 计划开始时间 |
+| `duration` | `integer` | NO | - | 预计时长(分钟) |
 | `completed` | `boolean` | NO | `false` | 是否完成 |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
 | `updated_at` | `timestamptz` | NO | `now()` | 更新时间 |
 
-- **约束**：`FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`, `FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE SET NULL`
-- **索引**：`INDEX(user_id, start_time)`、`INDEX(user_id, completed)`、`INDEX(category_id)`
+- **约束**：`FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`
+- **索引**：`INDEX(user_id, date)`、`INDEX(user_id, completed)`
 
 ---
 
