@@ -52,11 +52,11 @@
 ## 阶段 2：通用分类模块 (CategoryModule)
 
 ### 2.1 分类管理接口（Zod DTO 校验）
-- [ ] 基于 `zod` 定义分类入参规则（`CreateCategoryDto`、`UpdateCategoryDto`）
-- [ ] `GET /api/categories`：从 CLS 获取当前用户，查询其所有分类列表，按 `sortOrder ASC` 排序
-- [ ] `POST /api/categories`：新建分类（`name`、`sortOrder`），校验同用户下分类名称唯一性
-- [ ] `PATCH /api/categories/:id`：编辑分类名称或排序权重
-- [ ] `DELETE /api/categories/:id`：删除分类，关联目标的 `categoryId` 自动置空
+- [x] 基于 `zod` 定义分类入参规则（`CreateCategoryDto`、`UpdateCategoryDto`）
+- [x] `GET /api/categories`：从 CLS 获取当前用户，查询其所有分类列表，按 `sortOrder ASC` 排序
+- [x] `POST /api/categories`：新建分类（`name`、`sortOrder`），校验同用户下分类名称唯一性
+- [x] `PATCH /api/categories/:id`：编辑分类名称或排序权重
+- [x] `DELETE /api/categories/:id`：删除分类，关联目标的 `categoryId` 自动置空
 
 ---
 
