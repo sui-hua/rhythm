@@ -38,7 +38,6 @@ model Category {
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
   user      SysUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
   goals     Goal[]
-  tasks     Task[]
 
   @@unique([userId, name])
   @@map("category")
@@ -46,24 +45,19 @@ model Category {
 
 /// 任务
 model Task {
-  id              String    @id @default(uuid()) @db.Uuid
-  userId          String    @map("user_id") @db.Uuid
-  categoryId      String?   @map("category_id") @db.Uuid
-  title           String
-  description     String?
-  startTime       DateTime? @map("start_time") @db.Timestamptz
-  endTime         DateTime? @map("end_time") @db.Timestamptz
-  actualStartTime DateTime? @map("actual_start_time") @db.Timestamptz
-  actualEndTime   DateTime? @map("actual_end_time") @db.Timestamptz
-  completed       Boolean   @default(false)
-  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz
-  user            SysUser   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  category        Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  title     String
+  date      DateTime  @db.Date
+  planTime  DateTime  @map("plan_time") @db.Time
+  duration  Int
+  completed Boolean   @default(false)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  user      SysUser   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([userId, startTime])
+  @@index([userId, date])
   @@index([userId, completed])
-  @@index([categoryId])
   @@map("task")
 }
 
