@@ -63,8 +63,8 @@
 ## 阶段 3：任务模块 (TaskModule)
 
 ### 3.1 任务管理接口（Day.js 日期与时间线）
-- [ ] 调整 `schema.prisma` 中 `Task` 表为 `date` / `planTime` / `duration` 并执行迁移与客户端生成
-- [ ] 封装 `apps/api/src/common/utils/date.util.ts`，提供基于 `dayjs` UTC 模式的 `parseDate` / `formatDate` / `parseTime` / `formatTime`
+- [x] 调整 `schema.prisma` 中 `Task` 表为 `date` / `planTime` / `duration` 并执行迁移与客户端生成
+- [x] 封装 `apps/api/src/common/utils/date.util.ts`，提供基于 `dayjs` UTC 模式的 `parseDate` / `formatDate` / `parseTime` / `formatTime`
 - [ ] 基于 `zod`（含 `z.iso.date` / `z.iso.time`）定义任务入参规则（`CreateTaskDto`、`UpdateTaskDto`、`ToggleTaskDto`、`QueryTaskDto`）
 - [ ] `GET /api/tasks?date=YYYY-MM-DD`：按 `date` 查询当天任务列表（`planTime` 升序），格式化 `planTime` 返回
 - [ ] `POST /api/tasks`：新建任务（`date`、`title`、`planTime`、`duration`）
