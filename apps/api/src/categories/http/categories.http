@@ -1,0 +1,26 @@
+### 创建分类
+# @name category
+POST {{baseUrl}}/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "测试分类创建"
+}
+
+### 查询分类
+GET {{baseUrl}}/categories
+Authorization: Bearer {{token}}
+
+### 修改分类
+PATCH {{baseUrl}}/categories/{{category.response.body.data.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "测试分类修改"
+}
+
+### 删除分类
+DELETE {{baseUrl}}/categories/{{category.response.body.data.id}}
+Authorization: Bearer {{token}}
