@@ -86,7 +86,7 @@
 - [ ] `DELETE /api/habits/:id`：删除习惯及其所有历史打卡记录
 
 ### 4.2 习惯打卡与月度明细
-- [ ] `POST /api/habits/:id/checkin`：按日幂等打卡（可选传 `date`、`value`、`remark`，默认当天），返回打卡记录及最新 `streak`、`totalYear`
+- [ ] `POST /api/habits/:id/checkin`：按日幂等打卡（可选传 `date`、`remark`，默认当天），返回打卡记录及最新 `streak`、`totalYear`
 - [ ] `DELETE /api/habits/:id/checkin?date=YYYY-MM-DD`：取消指定日期打卡
 - [ ] `GET /api/habits/:id/logs?month=YYYY-MM`：查询习惯指定月份的打卡日期列表（`completedDays`）与明细记录（`logs`）
 

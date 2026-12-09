@@ -98,8 +98,8 @@ erDiagram
 | `title` | `text` | NO | - | 习惯名称 |
 | `repeat_type` | `habit_repeat_type` | NO | - | 重复类型(daily/weekly/monthly) |
 | `repeat_days` | `integer[]` | YES | `[]` | 频次生效天数集合 (周 1~7 或 月画刷 1~31) |
-| `time` | `time without time zone` | YES | - | 排期时间 |
-| `duration` | `integer` | YES | - | 执行时长(分钟) |
+| `time` | `time without time zone` | NO | - | 排期时间 |
+| `duration` | `integer` | NO | - | 执行时长(分钟) |
 | `archived` | `boolean` | NO | `false` | 是否归档 |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
 | `updated_at` | `timestamptz` | NO | `now()` | 更新时间 |
@@ -113,12 +113,12 @@ erDiagram
 | `id` | `uuid` | NO | `gen_random_uuid()` | 日志ID |
 | `habit_id` | `uuid` | NO | - | 习惯ID |
 | `user_id` | `uuid` | NO | - | 用户ID |
-| `completed_at` | `timestamptz` | NO | `now()` | 打卡时间 |
-| `value` | `integer` | YES | - | 完成数值 |
+| `date` | `date` | NO | - | 打卡日期 |
 | `remark` | `text` | YES | - | 打卡心得备注 |
+| `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
 
-- **约束**：`FOREIGN KEY (habit_id) REFERENCES habit(id) ON DELETE CASCADE`, `FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`
-- **索引**：`INDEX(habit_id, completed_at)`、`INDEX(user_id, completed_at)`
+- **约束**：`FOREIGN KEY (habit_id) REFERENCES habit(id) ON DELETE CASCADE`, `FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`, `UNIQUE(habit_id, date)`
+- **索引**：`INDEX(user_id, date)`
 
 ---
 
@@ -149,8 +149,8 @@ erDiagram
 | `year` | `date` | YES | - | 所属年份 |
 | `start_month` | `integer` | NO | - | 起始月份 |
 | `end_month` | `integer` | NO | - | 结束月份 |
-| `time` | `time without time zone` | YES | - | 排期时间 |
-| `duration` | `integer` | YES | - | 执行时长(分钟) |
+| `time` | `time without time zone` | NO | - | 排期时间 |
+| `duration` | `integer` | NO | - | 执行时长(分钟) |
 | `carry_over_lookback_days` | `integer` | NO | - | 顺延回溯天数 |
 | `priority` | `integer` | YES | `0` | 优先级 |
 | `status` | `goal_status` | NO | `'active'` | 状态(active/completed/archived) |
@@ -169,8 +169,8 @@ erDiagram
 | `title` | `text` | NO | - | 月度目标名称 |
 | `description` | `text` | YES | - | 月度目标描述 |
 | `month` | `date` | YES | - | 所属月份 |
-| `time` | `time without time zone` | YES | - | 排期时间 |
-| `duration` | `integer` | YES | - | 执行时长(分钟) |
+| `time` | `time without time zone` | NO | - | 排期时间 |
+| `duration` | `integer` | NO | - | 执行时长(分钟) |
 | `priority` | `integer` | YES | `0` | 优先级 |
 | `status` | `goal_status` | NO | `'active'` | 状态(active/completed/archived) |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
@@ -188,8 +188,8 @@ erDiagram
 | `title` | `text` | NO | - | 日度目标名称 |
 | `description` | `text` | YES | - | 日度目标描述 |
 | `date` | `date` | NO | - | 执行日期 |
-| `time` | `time without time zone` | YES | - | 排期时间 |
-| `duration` | `integer` | YES | - | 执行时长(分钟) |
+| `time` | `time without time zone` | NO | - | 排期时间 |
+| `duration` | `integer` | NO | - | 执行时长(分钟) |
 | `priority` | `integer` | YES | `0` | 优先级 |
 | `status` | `goal_status` | NO | `'active'` | 状态(active/completed/archived) |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |

@@ -212,7 +212,7 @@
 
 ### 5.3 新建习惯
 - **POST** `/api/habits`
-- **请求体**（`repeatType` 为 `DAILY` | `WEEKLY` | `MONTHLY`；`time`、`duration` 可选）：
+- **请求体**（`repeatType` 为 `DAILY` | `WEEKLY` | `MONTHLY`）：
   ```json
   {
     "title": "跑步健身 5km",
@@ -254,7 +254,6 @@
   ```json
   {
     "date": "2026-05-11",
-    "value": 1,
     "remark": "呼吸觉察练习"
   }
   ```
@@ -264,8 +263,6 @@
     "log": {
       "id": "uuid",
       "date": "2026-05-11",
-      "time": "07:15",
-      "value": 1,
       "remark": "呼吸觉察练习"
     },
     "streak": 12,
@@ -289,8 +286,6 @@
       {
         "id": "uuid",
         "date": "2026-05-11",
-        "time": "07:15",
-        "value": null,
         "remark": "呼吸觉察练习"
       }
     ]
