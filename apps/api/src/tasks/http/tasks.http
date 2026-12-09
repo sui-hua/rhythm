@@ -10,3 +10,32 @@ Content-Type: application/json
   "time": "10:00",
   "duration": "60"
 }
+
+### 查询任务
+GET {{baseUrl}}/tasks?date=2026-12-09
+Authorization: Bearer {{token}}
+
+### 修改任务
+PATCH  {{baseUrl}}/tasks/{{task.response.body.data.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "测试任务修改",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "duration": "60"
+}
+
+### 切换任务状态
+PATCH {{baseUrl}}/tasks/{{task.response.body.data.id}}/toggle
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+### 删除任务
+DELETE {{baseUrl}}/tasks/{{task.response.body.data.id}}
+Authorization: Bearer {{token}}
