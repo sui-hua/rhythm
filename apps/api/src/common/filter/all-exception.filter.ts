@@ -1,6 +1,6 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus, Logger } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { ZodValidationException } from 'nestjs-zod';
+import { ZodSerializationException, ZodValidationException } from 'nestjs-zod';
 import { ZodError } from 'zod';
 import { Prisma } from '../../generated/prisma/client.js';
 
@@ -51,6 +51,13 @@ export class AllExceptionFilter implements ExceptionFilter {
       const message =
         zodError instanceof ZodError ? (zodError.issues[0]?.message ?? '参数校验失败') : '参数校验失败';
       return { status: HttpStatus.BAD_REQUEST, message };
+    }
+
+    // 响应序列化异常
+    if (exception instanceof ZodSerializationException) {
+      const zodError = exception.getZodError();
+      this.logger.error('响应序列化失败', zodError instanceof ZodError ? zodError.issues : zodError);
+      return { status: HttpStatus.INTERNAL_SERVER_ERROR, message: '响应数据格式异常' };
     }
 
     // HTTP 异常

@@ -3,7 +3,7 @@ import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
 import { ClsModule } from 'nestjs-cls';
 import { JwtModule } from '@nestjs/jwt';
-import { ZodValidationPipe } from 'nestjs-zod';
+import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 import { envSchema } from '../config/env.schema.js';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { RedisModule } from '../redis/redis.module.js';
@@ -44,6 +44,11 @@ import { UserContextService } from './context/user-context.service.js';
     {
       provide: APP_INTERCEPTOR,
       useClass: TransformInterceptor
+    },
+    // 响应序列化拦截器
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: ZodSerializerInterceptor
     },
     // 参数校验管道
     {
