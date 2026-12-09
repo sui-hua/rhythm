@@ -124,7 +124,7 @@
     {
       "id": "uuid",
       "title": "晨间专注阅读",
-      "planTime": "07:30",
+      "time": "07:30",
       "duration": 45,
       "completed": true
     }
@@ -138,7 +138,7 @@
   {
     "date": "2026-05-11",
     "title": "移动端交互演进",
-    "planTime": "09:00",
+    "time": "09:00",
     "duration": 60
   }
   ```
@@ -146,7 +146,7 @@
 
 ### 4.3 编辑任务
 - **PATCH** `/api/tasks/:id`
-- **请求体**：Partial 更新字段（`date`、`title`、`planTime`、`duration`）
+- **请求体**：Partial 更新字段（`date`、`title`、`time`、`duration`）
 - **响应** (200)：返回更新后的任务对象
 
 ### 4.4 切换任务完成状态
@@ -183,7 +183,7 @@
       "title": "早起晨读 30分钟",
       "repeatType": "daily",
       "repeatDays": [],
-      "planTime": "07:00",
+      "time": "07:00",
       "duration": 30,
       "archived": false,
       "streak": 11,
@@ -202,7 +202,7 @@
     "title": "跑步健身 5km",
     "repeatType": "weekly",
     "repeatDays": [1, 3, 5],
-    "planTime": "17:30",
+    "time": "17:30",
     "duration": 45
   }
   ```
@@ -210,7 +210,7 @@
 
 ### 5.3 编辑习惯
 - **PATCH** `/api/habits/:id`
-- **请求体**：Partial 更新字段（`title`、`repeatType`、`repeatDays`、`planTime`、`duration`）
+- **请求体**：Partial 更新字段（`title`、`repeatType`、`repeatDays`、`time`、`duration`）
 - **响应** (200)：返回更新后的习惯对象
 
 ### 5.4 归档 / 取消归档习惯
@@ -285,7 +285,7 @@
       "progress": 60,
       "startMonth": 5,
       "endMonth": 8,
-      "planTime": "09:00",
+      "time": "09:00",
       "duration": 45,
       "carryOverLookbackDays": 3
     }
@@ -301,7 +301,7 @@
     "categoryId": "uuid",
     "startMonth": 5,
     "endMonth": 8,
-    "planTime": "09:00",
+    "time": "09:00",
     "duration": 45,
     "carryOverLookbackDays": 3
   }
@@ -326,7 +326,7 @@
       "month": 5,
       "title": "完成高保真原型交互演进",
       "progress": 60,
-      "planTime": "09:00",
+      "time": "09:00",
       "duration": 45
     }
   ]
@@ -339,7 +339,7 @@
   {
     "month": 5,
     "title": "完成高保真原型交互演进",
-    "planTime": "09:00",
+    "time": "09:00",
     "duration": 45
   }
   ```
@@ -347,7 +347,7 @@
 
 ### 6.7 编辑月度目标
 - **PATCH** `/api/goal-months/:id`
-- **请求体**：Partial 更新字段（`title`、`planTime`、`duration`）
+- **请求体**：Partial 更新字段（`title`、`time`、`duration`）
 - **响应** (200)：返回更新后的月度目标对象
 
 ### 6.8 删除月度目标
@@ -364,7 +364,7 @@
       "day": 11,
       "title": "习惯与目标新增弹窗对齐",
       "completed": true,
-      "planTime": "09:00",
+      "time": "09:00",
       "duration": 45
     }
   ]
@@ -377,7 +377,7 @@
   {
     "date": "2026-05-11",
     "title": "习惯与目标新增弹窗对齐",
-    "planTime": "09:00",
+    "time": "09:00",
     "duration": 45
   }
   ```
@@ -385,7 +385,7 @@
 
 ### 6.11 编辑日度目标
 - **PATCH** `/api/goal-days/:id`
-- **请求体**：Partial 更新字段（`date`、`title`、`planTime`、`duration`）
+- **请求体**：Partial 更新字段（`date`、`title`、`time`、`duration`）
 - **响应** (200)：返回更新后的日度目标对象
 
 ### 6.12 切换日度目标完成状态

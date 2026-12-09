@@ -77,7 +77,7 @@ erDiagram
 | `user_id` | `uuid` | NO | - | 用户ID |
 | `title` | `text` | NO | - | 任务名称 |
 | `date` | `date` | NO | - | 所属日期 |
-| `plan_time` | `time without time zone` | NO | - | 计划开始时间 |
+| `time` | `time without time zone` | NO | - | 开始时间 |
 | `duration` | `integer` | NO | - | 预计时长(分钟) |
 | `completed` | `boolean` | NO | `false` | 是否完成 |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
@@ -98,7 +98,7 @@ erDiagram
 | `title` | `text` | NO | - | 习惯名称 |
 | `repeat_type` | `habit_repeat_type` | NO | - | 重复类型(daily/weekly/monthly) |
 | `repeat_days` | `integer[]` | YES | `[]` | 频次生效天数集合 (周 1~7 或 月画刷 1~31) |
-| `plan_time` | `time without time zone` | YES | - | 排期时间 |
+| `time` | `time without time zone` | YES | - | 排期时间 |
 | `duration` | `integer` | YES | - | 执行时长(分钟) |
 | `archived` | `boolean` | NO | `false` | 是否归档 |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
@@ -149,7 +149,7 @@ erDiagram
 | `year` | `date` | YES | - | 所属年份 |
 | `start_month` | `integer` | NO | - | 起始月份 |
 | `end_month` | `integer` | NO | - | 结束月份 |
-| `plan_time` | `time without time zone` | YES | - | 排期时间 |
+| `time` | `time without time zone` | YES | - | 排期时间 |
 | `duration` | `integer` | YES | - | 执行时长(分钟) |
 | `carry_over_lookback_days` | `integer` | NO | - | 顺延回溯天数 |
 | `priority` | `integer` | YES | `0` | 优先级 |
@@ -169,7 +169,7 @@ erDiagram
 | `title` | `text` | NO | - | 月度目标名称 |
 | `description` | `text` | YES | - | 月度目标描述 |
 | `month` | `date` | YES | - | 所属月份 |
-| `plan_time` | `time without time zone` | YES | - | 排期时间 |
+| `time` | `time without time zone` | YES | - | 排期时间 |
 | `duration` | `integer` | YES | - | 执行时长(分钟) |
 | `priority` | `integer` | YES | `0` | 优先级 |
 | `status` | `goal_status` | NO | `'active'` | 状态(active/completed/archived) |
@@ -188,7 +188,7 @@ erDiagram
 | `title` | `text` | NO | - | 日度目标名称 |
 | `description` | `text` | YES | - | 日度目标描述 |
 | `date` | `date` | NO | - | 执行日期 |
-| `plan_time` | `time without time zone` | YES | - | 排期时间 |
+| `time` | `time without time zone` | YES | - | 排期时间 |
 | `duration` | `integer` | YES | - | 执行时长(分钟) |
 | `priority` | `integer` | YES | `0` | 优先级 |
 | `status` | `goal_status` | NO | `'active'` | 状态(active/completed/archived) |
