@@ -4,14 +4,16 @@ import { UpdateTaskDto } from './dto/update-task.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { UserContextService } from '../common/context/user-context.service.js';
 import { QueryTaskDto } from './dto/query-task.dto.js';
-import { parseDate, parseTime } from '../common/utils/date.util.js';
+import { ToggleTaskDto } from './dto/toggle-task.dto.js';
 
 @Injectable()
 export class TasksService {
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly userContext: UserContextService
   ) { }
+
   create(createTaskDto: CreateTaskDto) {
     return this.prisma.task.create({
       data: {
@@ -37,11 +39,39 @@ export class TasksService {
     });
   }
 
-  update(id: number, updateTaskDto: UpdateTaskDto) {
-    return `This action updates a #${id} task`;
+  update(id: string, updateTaskDto: UpdateTaskDto) {
+    return this.prisma.task.update({
+      data: { ...updateTaskDto },
+      where: {
+        id,
+        userId: this.userContext.getUserId()
+      }
+    });
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} task`;
+  toggle(id: string, toggleTaskDto: ToggleTaskDto) {
+    return this.prisma.task.update({
+      data: {
+        ...toggleTaskDto
+      },
+      where: {
+        id,
+        userId: this.userContext.getUserId()
+      },
+      select: {
+        id: true,
+        completed: true
+      }
+    })
   }
+
+  async remove(id: string) {
+    await this.prisma.task.delete({
+      where: {
+        id,
+        userId: this.userContext.getUserId()
+      }
+    });
+  }
+
 }

@@ -1,9 +1,9 @@
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
-import { parseDate } from '../../common/utils/date.util.js'
+import { dateCodec } from '../../common/utils/date.util.js'
 
 export const queryTaskSchema = z.object({
-  date: z.iso.date().transform(parseDate)
+  date: dateCodec
 })
 
 export class QueryTaskDto extends createZodDto(queryTaskSchema) { }
