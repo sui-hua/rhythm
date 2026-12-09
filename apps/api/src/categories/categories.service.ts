@@ -33,7 +33,7 @@ export class CategoriesService {
   }
 
   update(id: string, updateCategoryDto: UpdateCategoryDto) {
-    return this.prisma.category.updateMany({
+    return this.prisma.category.update({
       data: updateCategoryDto,
       where: {
         id,
@@ -42,12 +42,12 @@ export class CategoriesService {
     });
   }
 
-  remove(id: string) {
-    return this.prisma.category.deleteMany({
+  async remove(id: string) {
+    await this.prisma.category.delete({
       where: {
         id,
         userId: this.userContext.getUserId()
       }
-    })
+    });
   }
 }
