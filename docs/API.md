@@ -85,6 +85,8 @@
     }
   ]
   ```
+- **字段说明**：
+  - `sortOrder`：排序权重，数值越小越靠前（新建时不传默认 `0`）
 
 ### 3.2 新建分类
 - **POST** `/api/categories`
@@ -174,7 +176,7 @@
 
 ### 5.1 获取习惯列表
 - **GET** `/api/habits`
-- **说明**：返回当前用户的全部习惯配置（包含已归档与未归档）及本年度已打卡天数。
+- **说明**：返回当前用户的全部习惯配置（包含已归档与未归档）及累计打卡总次数。
 - **响应** (200)：
   ```json
   [
@@ -186,14 +188,19 @@
       "time": "07:00",
       "duration": 30,
       "archived": false,
-      "totalYear": 45
+      "completedCount": 45
     }
   ]
   ```
+- **字段说明**：
+  - `repeatType`：重复类型（`DAILY` 每日 / `WEEKLY` 每周 / `MONTHLY` 每月）
+  - `repeatDays`：重复日集合，`WEEKLY` 为 `1~7`（周一至周日），`MONTHLY` 为 `1~31`，`DAILY` 为 `[]`
+  - `archived`：是否已归档（`true` 时不出现在今日日程中，历史记录保留）
+  - `completedCount`：累计打卡总次数
 
 ### 5.2 获取习惯详情
 - **GET** `/api/habits/:id`
-- **说明**：返回单条习惯完整配置及动态统计指标（`streak`、`totalYear`、`completionRate`）。
+- **说明**：返回单条习惯完整配置及动态统计指标（`streak`、`completedCount`、`completionRate`）。
 - **响应** (200)：
   ```json
   {
@@ -205,10 +212,14 @@
     "duration": 30,
     "archived": false,
     "streak": 11,
-    "totalYear": 45,
+    "completedCount": 45,
     "completionRate": 91
   }
   ```
+- **字段说明**：
+  - `streak`：当前连续打卡次数（按习惯重复周期从最近应打卡日往前统计）
+  - `completedCount`：累计打卡总次数
+  - `completionRate`：周期完成率（`0~100`，百分比整数；近 30 天或习惯创建至今内 `按计划完成次数 / 应完成次数`）
 
 ### 5.3 新建习惯
 - **POST** `/api/habits`
@@ -222,7 +233,7 @@
     "duration": 45
   }
   ```
-- **响应** (201)：返回新建习惯对象（同列表项结构，`totalYear` 为 `0`）
+- **响应** (201)：返回新建习惯对象（同列表项结构，`completedCount` 为 `0`）
 
 ### 5.4 编辑习惯
 - **PATCH** `/api/habits/:id`
@@ -266,9 +277,13 @@
       "remark": "呼吸觉察练习"
     },
     "streak": 12,
-    "totalYear": 46
+    "completedCount": 46
   }
   ```
+- **字段说明**：
+  - `date`：打卡日期（`YYYY-MM-DD`，不传默认当天）
+  - `remark`：打卡心得备注
+  - `streak` / `completedCount`：打卡后重算的最新连击次数与累计打卡总次数
 
 ### 5.8 取消某天打卡
 - **DELETE** `/api/habits/:id/checkin`
@@ -291,6 +306,9 @@
     ]
   }
   ```
+- **字段说明**：
+  - `completedDays`：该月已打卡日期字符串数组（用于月历热力点亮）
+  - `logs`：该月打卡记录明细列表（按日期倒序）
 
 ---
 
@@ -318,6 +336,10 @@
     }
   ]
   ```
+- **字段说明**：
+  - `progress`：目标总体进度百分比（`0~100`，由名下所有日度目标 `已完成数 / 总数` 计算）
+  - `startMonth` / `endMonth`：目标周期起止月份（`1~12`）
+  - `carryOverLookbackDays`：跨天自动结转回溯天数（过去 N 天内未完成的日度目标顺延展示到今日日程，`0` 表示不结转）
 
 ### 6.2 新建目标
 - **POST** `/api/goals`
@@ -360,6 +382,9 @@
     }
   ]
   ```
+- **字段说明**：
+  - `month`：月份序号（`1~12`）
+  - `progress`：本月日度目标完成进度百分比（`0~100`）
 
 ### 6.6 编辑月度目标
 - **PATCH** `/api/goal-months/:id`
@@ -382,6 +407,8 @@
     }
   ]
   ```
+- **字段说明**：
+  - `day`：日号（`1~31`，由 `date` 提取，用于行动清单简洁展示）
 
 ### 6.8 新建日度目标
 - **POST** `/api/goal-months/:monthId/days`
@@ -431,6 +458,12 @@
     }
   ]
   ```
+- **字段说明**：
+  - `periodType`：复盘周期（`DAILY` 日 / `WEEKLY` 周 / `MONTHLY` 月 / `YEARLY` 年）
+  - `text`：由 `content` 拼接生成的纯文本摘要（列表卡片直接展示）
+  - `content`：结构化复盘内容（`done` 今日成就、`improve` 改进反思、`tomorrow` 明日焦点）
+  - `taskCompletionRate`：对应周期内任务完成率（`0~100`，百分比整数）
+  - `completedHabitCount`：对应周期内累计习惯打卡次数
 
 ### 7.2 提交复盘总结
 - **POST** `/api/summaries`
@@ -463,6 +496,8 @@
     "reportDate": "2026-05-11"
   }
   ```
+- **字段说明**：
+  - `reported`：指定日期是否已生成/记录过日报
 
 ### 8.2 记录当天日报已生成
 - **POST** `/api/reports/daily/record`
@@ -520,3 +555,6 @@
     ]
   }
   ```
+- **字段说明**：
+  - `habits[].completed`：该习惯在查询日期是否已完成打卡
+  - `goalDays`：包含当日计划以及命中 `carryOverLookbackDays` 结转规则顺延过来的未完成日度目标
