@@ -1,0 +1,12 @@
+### 创建任务
+# @name task
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "测试任务创建",
+  "date": "2026-12-09",
+  "time": "10:00",
+  "duration": "60"
+}
