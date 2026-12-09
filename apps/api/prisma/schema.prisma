@@ -49,7 +49,7 @@ model Task {
   userId    String    @map("user_id") @db.Uuid
   title     String
   date      DateTime  @db.Date
-  planTime  DateTime  @map("plan_time") @db.Time
+  time      DateTime  @db.Time
   duration  Int
   completed Boolean   @default(false)
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
@@ -77,7 +77,7 @@ model Habit {
   title      String
   repeatType HabitRepeatType @map("repeat_type")
   repeatDays Int[]           @default([]) @map("repeat_days")
-  planTime   DateTime?       @map("plan_time") @db.Time
+  time       DateTime?       @db.Time
   duration   Int?
   archived   Boolean         @default(false)
   createdAt  DateTime        @default(now()) @map("created_at") @db.Timestamptz
@@ -123,7 +123,7 @@ model Goal {
   year                  DateTime?   @db.Date
   startMonth            Int         @map("start_month")
   endMonth              Int         @map("end_month")
-  planTime              DateTime?   @map("plan_time") @db.Time
+  time                  DateTime?   @db.Time
   duration              Int?
   carryOverLookbackDays Int         @map("carry_over_lookback_days")
   priority              Int?        @default(0)
@@ -146,7 +146,7 @@ model GoalMonth {
   title       String
   description String?
   month       DateTime?  @db.Date
-  planTime    DateTime?  @map("plan_time") @db.Time
+  time        DateTime?  @db.Time
   duration    Int?
   priority    Int?       @default(0)
   status      GoalStatus @default(ACTIVE)
@@ -169,7 +169,7 @@ model GoalDay {
   title       String
   description String?
   date        DateTime   @db.Date
-  planTime    DateTime?  @map("plan_time") @db.Time
+  time        DateTime?  @db.Time
   duration    Int?
   priority    Int?       @default(0)
   status      GoalStatus @default(ACTIVE)
