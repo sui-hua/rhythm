@@ -1,4 +1,4 @@
 import { createZodDto } from "nestjs-zod";
-import { CreateCategorySchema } from "./create-category.dto.js";
+import { createCategorySchema } from "./create-category.dto.js";
 
-export class UpdateCategoryDto extends createZodDto(CreateCategorySchema.partial()) { }
+export class UpdateCategoryDto extends createZodDto(createCategorySchema.partial()) { }
