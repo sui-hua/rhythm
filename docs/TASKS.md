@@ -78,14 +78,15 @@
 
 ### 4.1 习惯管理
 - [ ] 基于 `zod` 定义习惯入参规则（校验 `HabitRepeatType` 枚举与 `repeatDays` 数组范围）
-- [ ] `GET /api/habits?archived=false`：查询当前用户习惯列表，使用 `dayjs` 动态计算 `streak`、`totalYear`、`completionRate` 与 `completedToday`
+- [ ] `GET /api/habits`：查询当前用户全部习惯列表及本年度累计打卡天数 `totalYear`
+- [ ] `GET /api/habits/:id`：查询单条习惯详情，动态计算 `streak`、`totalYear`、`completionRate`
 - [ ] `POST /api/habits`：新建习惯，设定重复规则（`repeatType`、`repeatDays`）与排期时长
 - [ ] `PATCH /api/habits/:id`：编辑习惯配置
 - [ ] `PATCH /api/habits/:id/archive`：归档 / 取消归档习惯（`archived`）
 - [ ] `DELETE /api/habits/:id`：删除习惯及其所有历史打卡记录
 
 ### 4.2 习惯打卡与月度明细
-- [ ] `POST /api/habits/:id/checkin`：今日打卡（可选传 `date`，默认当天，幂等写入 `habit_log` 并返回最新 `streak` / `totalYear`）
+- [ ] `POST /api/habits/:id/checkin`：按日幂等打卡（可选传 `date`、`value`、`remark`，默认当天），返回打卡记录及最新 `streak`、`totalYear`
 - [ ] `DELETE /api/habits/:id/checkin?date=YYYY-MM-DD`：取消指定日期打卡
 - [ ] `GET /api/habits/:id/logs?month=YYYY-MM`：查询习惯指定月份的打卡日期列表（`completedDays`）与明细记录（`logs`）
 
@@ -96,20 +97,16 @@
 ### 5.1 目标管理（第一层）
 - [ ] 基于 `zod` 定义目标入参规则（`CreateGoalDto`、`UpdateGoalDto`）
 - [ ] `GET /api/goals`：获取目标列表及所属分类，后端聚合计算目标完成进度 `progress`
-- [ ] `POST /api/goals`：新建目标（`title`、`categoryId`、`startMonth`、`endMonth`、`time`、`duration`、`carryOverLookbackDays`）
-- [ ] `PATCH /api/goals/:id`：编辑目标配置
+- [ ] `POST /api/goals`：新建目标（`title`、`categoryId`、`startMonth`、`endMonth`、`time`、`duration`、`carryOverLookbackDays`），并按起止月份自动初始化月度目标
+- [ ] `PATCH /api/goals/:id`：编辑目标配置，月份变更时同步调整月度目标
 - [ ] `DELETE /api/goals/:id`：删除目标，级联删除月度目标与日度目标
 
 ### 5.2 月度目标与日度目标（第二、三层）
 - [ ] `GET /api/goals/:goalId/months`：获取某目标的月度目标列表及各月进度 `progress`
-- [ ] `POST /api/goals/:goalId/months`：新建月度目标
 - [ ] `PATCH /api/goal-months/:id`：编辑月度目标标题与排期
-- [ ] `DELETE /api/goal-months/:id`：删除月度目标（级联删除日度目标）
 - [ ] `GET /api/goal-months/:monthId/days`：获取某月度目标下的日度目标列表
 - [ ] `POST /api/goal-months/:monthId/days`：新建日度目标
-- [ ] `PATCH /api/goal-days/:id`：编辑日度目标
 - [ ] `PATCH /api/goal-days/:id/toggle`：切换日度目标完成状态，并返回父级目标更新后的 `progress`
-- [ ] `DELETE /api/goal-days/:id`：删除日度目标
 
 ---
 
@@ -117,9 +114,15 @@
 
 ### 6.1 结构化复盘总结
 - [ ] 基于 `zod` 定义复盘入参规则（`periodType`、`date`、`content.{ done, improve, tomorrow }`）
-- [ ] `GET /api/summaries?periodType=xxx`：按周期查询复盘列表（`daily` | `weekly` | `monthly` | `yearly`）
+- [ ] `GET /api/summaries?periodType=xxx`：按周期查询复盘列表（`DAILY` | `WEEKLY` | `MONTHLY` | `YEARLY`）
 - [ ] `POST /api/summaries`：提交复盘总结，服务端根据 `periodType` 与 `date` 自动计算 `periodStart` / `periodEnd` 并统计 `taskCompletionRate` / `completedHabitCount`
 
 ### 6.2 系统日报状态
 - [ ] `GET /api/reports/daily/status?date=YYYY-MM-DD`：查询当天日报是否已生成 / 已播报
 - [ ] `POST /api/reports/daily/record`：记录当天日报状态并落库 `daily_report_log`
+
+---
+
+## 阶段 7：今日日程聚合模块 (ScheduleModule)
+
+- [ ] `GET /api/schedule?date=YYYY-MM-DD`：按日期聚合当天 `tasks`、命中重复规则且未归档的 `habits`（附带当日打卡状态 `completed`），以及当日（含结转期内未完成的）`goalDays`

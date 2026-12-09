@@ -174,46 +174,62 @@
 
 ### 5.1 获取习惯列表
 - **GET** `/api/habits`
-- **Query 参数**：`archived`: 可选，默认 `false`
+- **说明**：返回当前用户的全部习惯配置（包含已归档与未归档）及本年度已打卡天数。
 - **响应** (200)：
   ```json
   [
     {
       "id": "uuid",
       "title": "早起晨读 30分钟",
-      "repeatType": "daily",
+      "repeatType": "DAILY",
       "repeatDays": [],
       "time": "07:00",
       "duration": 30,
       "archived": false,
-      "streak": 11,
-      "totalYear": 45,
-      "completionRate": 91,
-      "completedToday": true
+      "totalYear": 45
     }
   ]
   ```
 
-### 5.2 新建习惯
+### 5.2 获取习惯详情
+- **GET** `/api/habits/:id`
+- **说明**：返回单条习惯完整配置及动态统计指标（`streak`、`totalYear`、`completionRate`）。
+- **响应** (200)：
+  ```json
+  {
+    "id": "uuid",
+    "title": "早起晨读 30分钟",
+    "repeatType": "DAILY",
+    "repeatDays": [],
+    "time": "07:00",
+    "duration": 30,
+    "archived": false,
+    "streak": 11,
+    "totalYear": 45,
+    "completionRate": 91
+  }
+  ```
+
+### 5.3 新建习惯
 - **POST** `/api/habits`
-- **请求体**：
+- **请求体**（`repeatType` 为 `DAILY` | `WEEKLY` | `MONTHLY`；`time`、`duration` 可选）：
   ```json
   {
     "title": "跑步健身 5km",
-    "repeatType": "weekly",
+    "repeatType": "WEEKLY",
     "repeatDays": [1, 3, 5],
     "time": "17:30",
     "duration": 45
   }
   ```
-- **响应** (201)：返回新建习惯对象
+- **响应** (201)：返回新建习惯对象（同列表项结构，`totalYear` 为 `0`）
 
-### 5.3 编辑习惯
+### 5.4 编辑习惯
 - **PATCH** `/api/habits/:id`
 - **请求体**：Partial 更新字段（`title`、`repeatType`、`repeatDays`、`time`、`duration`）
-- **响应** (200)：返回更新后的习惯对象
+- **响应** (200)：返回更新后的习惯对象（同列表项结构）
 
-### 5.4 归档 / 取消归档习惯
+### 5.5 归档 / 取消归档习惯
 - **PATCH** `/api/habits/:id/archive`
 - **请求体**：
   ```json
@@ -229,24 +245,39 @@
   }
   ```
 
-### 5.5 删除习惯
+### 5.6 删除习惯
 - **DELETE** `/api/habits/:id`
 
-### 5.6 今日打卡
+### 5.7 习惯打卡
 - **POST** `/api/habits/:id/checkin`
-- **请求体**（可选，不传默认当天）：
+- **请求体**（全部字段可选，`date` 不传默认当天，按日幂等）：
   ```json
   {
-    "date": "2026-05-11"
+    "date": "2026-05-11",
+    "value": 1,
+    "remark": "呼吸觉察练习"
   }
   ```
-- **响应** (200)：返回该次打卡记录及最新 `streak`、`totalYear`
+- **响应** (200)：
+  ```json
+  {
+    "log": {
+      "id": "uuid",
+      "date": "2026-05-11",
+      "time": "07:15",
+      "value": 1,
+      "remark": "呼吸觉察练习"
+    },
+    "streak": 12,
+    "totalYear": 46
+  }
+  ```
 
-### 5.7 取消某天打卡
+### 5.8 取消某天打卡
 - **DELETE** `/api/habits/:id/checkin`
 - **Query 参数**：`date`: `YYYY-MM-DD`
 
-### 5.8 获取习惯月度打卡明细
+### 5.9 获取习惯月度打卡明细
 - **GET** `/api/habits/:id/logs`
 - **Query 参数**：`month`: `YYYY-MM`（如 `2026-05`）
 - **响应** (200)：
@@ -259,6 +290,7 @@
         "id": "uuid",
         "date": "2026-05-11",
         "time": "07:15",
+        "value": null,
         "remark": "呼吸觉察练习"
       }
     ]
@@ -294,6 +326,7 @@
 
 ### 6.2 新建目标
 - **POST** `/api/goals`
+- **说明**：创建目标并按 `startMonth` ~ `endMonth` 自动初始化对应月度目标节点。
 - **请求体**：
   ```json
   {
@@ -310,6 +343,7 @@
 
 ### 6.3 编辑目标
 - **PATCH** `/api/goals/:id`
+- **说明**：编辑目标配置；若变更了 `startMonth` / `endMonth`，同步增减对应月度目标节点。
 - **请求体**：Partial 更新字段
 - **响应** (200)：返回更新后的目标对象
 
@@ -332,28 +366,12 @@
   ]
   ```
 
-### 6.6 新建月度目标
-- **POST** `/api/goals/:goalId/months`
-- **请求体**：
-  ```json
-  {
-    "month": 5,
-    "title": "完成高保真原型交互演进",
-    "time": "09:00",
-    "duration": 45
-  }
-  ```
-- **响应** (201)：返回新建月度目标对象
-
-### 6.7 编辑月度目标
+### 6.6 编辑月度目标
 - **PATCH** `/api/goal-months/:id`
 - **请求体**：Partial 更新字段（`title`、`time`、`duration`）
 - **响应** (200)：返回更新后的月度目标对象
 
-### 6.8 删除月度目标
-- **DELETE** `/api/goal-months/:id`
-
-### 6.9 获取日度目标列表
+### 6.7 获取日度目标列表
 - **GET** `/api/goal-months/:monthId/days`
 - **响应** (200)：
   ```json
@@ -370,7 +388,7 @@
   ]
   ```
 
-### 6.10 新建日度目标
+### 6.8 新建日度目标
 - **POST** `/api/goal-months/:monthId/days`
 - **请求体**：
   ```json
@@ -383,12 +401,7 @@
   ```
 - **响应** (201)：返回新建日度目标对象
 
-### 6.11 编辑日度目标
-- **PATCH** `/api/goal-days/:id`
-- **请求体**：Partial 更新字段（`date`、`title`、`time`、`duration`）
-- **响应** (200)：返回更新后的日度目标对象
-
-### 6.12 切换日度目标完成状态
+### 6.9 切换日度目标完成状态
 - **PATCH** `/api/goal-days/:id/toggle`
 - **请求体**：
   ```json
@@ -398,22 +411,19 @@
   ```
 - **响应** (200)：返回该项状态及父级目标更新后的 `progress`
 
-### 6.13 删除日度目标
-- **DELETE** `/api/goal-days/:id`
-
 ---
 
 ## 7. 总结模块 (`/api/summaries`)
 
 ### 7.1 获取复盘列表
 - **GET** `/api/summaries`
-- **Query 参数**：`periodType`: `daily` | `weekly` | `monthly` | `yearly`
+- **Query 参数**：`periodType`: `DAILY` | `WEEKLY` | `MONTHLY` | `YEARLY`
 - **响应** (200)：
   ```json
   [
     {
       "id": "uuid",
-      "periodType": "daily",
+      "periodType": "DAILY",
       "date": "2026-05-11",
       "text": "【今日成就】完成接口梳理\n【改进反思】控制设计颗粒度\n【明日焦点】数据库落地",
       "content": {
@@ -433,7 +443,7 @@
 - **请求体**：
   ```json
   {
-    "periodType": "daily",
+    "periodType": "DAILY",
     "date": "2026-05-11",
     "content": {
       "done": "完成接口梳理",
@@ -465,5 +475,53 @@
   ```json
   {
     "reportDate": "2026-05-11"
+  }
+  ```
+
+---
+
+## 9. 今日日程聚合模块 (`/api/schedule`)
+
+### 9.1 获取指定日期聚合日程
+- **GET** `/api/schedule`
+- **Query 参数**：`date`: 可选，`YYYY-MM-DD`，不传默认当天
+- **说明**：聚合指定日期的 `tasks`、命中当日重复规则且未归档的 `habits`（附带当日打卡状态 `completed`），以及当日（含回溯结转期内未完成的）`goalDays`；增删改仍各自调用 `/tasks`、`/habits`、`/goal-days`。
+- **响应** (200)：
+  ```json
+  {
+    "date": "2026-05-11",
+    "tasks": [
+      {
+        "id": "uuid",
+        "title": "完成后端接口评审",
+        "date": "2026-05-11",
+        "time": "10:00",
+        "duration": 60,
+        "completed": false
+      }
+    ],
+    "habits": [
+      {
+        "id": "uuid",
+        "title": "早起晨读 30分钟",
+        "repeatType": "DAILY",
+        "time": "07:00",
+        "duration": 30,
+        "completed": true
+      }
+    ],
+    "goalDays": [
+      {
+        "id": "uuid",
+        "goalId": "uuid",
+        "goalTitle": "掌握现代化全栈与 AI 架构",
+        "monthId": "uuid",
+        "title": "学习 NestJS 管道与守卫",
+        "date": "2026-05-11",
+        "time": "09:00",
+        "duration": 45,
+        "completed": false
+      }
+    ]
   }
   ```
