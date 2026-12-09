@@ -22,8 +22,8 @@ export function formatDate(date: Date): string {
  * 将时间字符串解析为 Date
  */
 export function parseTime(timeStr: string): Date {
-  // 固定拼接 1970-01-01，防止单独解析 HH:mm 时默认带入当天日期
-  return dayjs.utc(`1970-01-01 ${timeStr}`).toDate();
+  const [hour, minute] = timeStr.split(':').map(Number);
+  return dayjs.utc(0).hour(hour).minute(minute).toDate();
 }
 
 /**
