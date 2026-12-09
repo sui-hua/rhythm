@@ -65,12 +65,12 @@
 ### 3.1 任务管理接口（Day.js 日期与时间线）
 - [x] 调整 `schema.prisma` 中 `Task` 表为 `date` / `time` / `duration` 并执行迁移与客户端生成
 - [x] 封装 `apps/api/src/common/utils/date.util.ts`，提供基于 `dayjs` UTC 模式的 `parseDate` / `formatDate` / `parseTime` / `formatTime`
-- [ ] 基于 `zod`（含 `z.iso.date` / `z.iso.time`）定义任务入参规则（`CreateTaskDto`、`UpdateTaskDto`、`ToggleTaskDto`、`QueryTaskDto`）
-- [ ] `GET /api/tasks?date=YYYY-MM-DD`：按 `date` 查询当天任务列表（`time` 升序），格式化 `time` 返回
-- [ ] `POST /api/tasks`：新建任务（`date`、`title`、`time`、`duration`）
-- [ ] `PATCH /api/tasks/:id`：编辑任务（`date`、`title`、`time`、`duration`）
-- [ ] `PATCH /api/tasks/:id/toggle`：切换任务完成状态（`completed`）
-- [ ] `DELETE /api/tasks/:id`：删除任务
+- [x] 基于 `zod`（含 `z.iso.date` / `z.iso.time`）定义任务入参规则（`CreateTaskDto`、`UpdateTaskDto`、`ToggleTaskDto`、`QueryTaskDto`）
+- [x] `GET /api/tasks?date=YYYY-MM-DD`：按 `date` 查询当天任务列表（`time` 升序），格式化 `time` 返回
+- [x] `POST /api/tasks`：新建任务（`date`、`title`、`time`、`duration`）
+- [x] `PATCH /api/tasks/:id`：编辑任务（`date`、`title`、`time`、`duration`）
+- [x] `PATCH /api/tasks/:id/toggle`：切换任务完成状态（`completed`）
+- [x] `DELETE /api/tasks/:id`：删除任务
 
 ---
 
