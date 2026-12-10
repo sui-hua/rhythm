@@ -1,0 +1,17 @@
+### 创建习惯
+# @name category
+POST {{baseUrl}}/habits
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "测试创建习惯",
+  "repeatType": "WEEKLY",
+  "repeatDays": [1, 3, 5],
+  "time": "17:30",
+  "duration": 45
+}
+
+### 查询习惯
+GET {{baseUrl}}/habits
+Authorization: Bearer {{token}}

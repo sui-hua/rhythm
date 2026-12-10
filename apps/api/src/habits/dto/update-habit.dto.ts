@@ -1,4 +1,4 @@
-import { PartialType } from '@nestjs/swagger';
-import { CreateHabitDto } from './create-habit.dto.js';
+import { createHabitSchema } from './create-habit.dto.js';
+import { createZodDto } from 'nestjs-zod';
 
-export class UpdateHabitDto extends PartialType(CreateHabitDto) {}
+export class UpdateHabitDto extends createZodDto(createHabitSchema.partial()) { }

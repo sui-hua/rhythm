@@ -2,17 +2,21 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { HabitsService } from './habits.service.js';
 import { CreateHabitDto } from './dto/create-habit.dto.js';
 import { UpdateHabitDto } from './dto/update-habit.dto.js';
+import { ZodResponse } from 'nestjs-zod';
+import { HabitListItemDto, HabitResponseDto } from './dto/habit-response.dto.js';
 
 @Controller('habits')
 export class HabitsController {
-  constructor(private readonly habitsService: HabitsService) {}
+  constructor(private readonly habitsService: HabitsService) { }
 
   @Post()
+  @ZodResponse({ type: HabitResponseDto })
   create(@Body() createHabitDto: CreateHabitDto) {
     return this.habitsService.create(createHabitDto);
   }
 
   @Get()
+  @ZodResponse({ type: [HabitListItemDto] })
   findAll() {
     return this.habitsService.findAll();
   }
