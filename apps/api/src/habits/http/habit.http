@@ -1,5 +1,5 @@
 ### 创建习惯
-# @name category
+# @name habit
 POST {{baseUrl}}/habits
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -12,6 +12,52 @@ Content-Type: application/json
   "duration": 45
 }
 
-### 查询习惯
+### 查询习惯列表
 GET {{baseUrl}}/habits
+Authorization: Bearer {{token}}
+
+### 查询习惯详情
+GET {{baseUrl}}/habits/f30befa3-a68d-4a09-acdc-25a87dd4bf18
+Authorization: Bearer {{token}}
+
+### 修改习惯
+PATCH {{baseUrl}}/habits/{{habit.response.body.data.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "测试修改习惯",
+  "duration": 30
+}
+
+### 归档习惯
+PATCH {{baseUrl}}/habits/{{habit.response.body.data.id}}/archive
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "archived": true
+}
+
+### 习惯打卡
+# @name habitLog
+POST {{baseUrl}}/habits/{{habit.response.body.data.id}}/logs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2026-12-10",
+  "remark": "呼吸觉察练习"
+}
+
+### 查询习惯月度打卡明细
+GET {{baseUrl}}/habits/{{habit.response.body.data.id}}/logs?month=2026-12
+Authorization: Bearer {{token}}
+
+### 取消打卡
+DELETE {{baseUrl}}/habits/logs/{{habitLog.response.body.data.id}}
+Authorization: Bearer {{token}}
+
+### 删除习惯
+DELETE {{baseUrl}}/habits/{{habit.response.body.data.id}}
 Authorization: Bearer {{token}}

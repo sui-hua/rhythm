@@ -13,10 +13,17 @@ export const habitResponseSchema = z.object({
   archived: z.boolean(),
 })
 
-export const habitListItemSchema = habitResponseSchema.extend({
+export const habitListResponseSchema = habitResponseSchema.extend({
+  completedCount: z.number(),
+});
+
+export const habitDetailResponseSchema = habitResponseSchema.extend({
+  streak: z.number(),
   completedCount: z.number(),
 });
 
 export class HabitResponseDto extends createZodDto(habitResponseSchema, { codec: true }) { }
 
-export class HabitListItemDto extends createZodDto(habitListItemSchema, { codec: true }) { }
+export class HabitListResponseDto extends createZodDto(habitListResponseSchema, { codec: true }) { }
+
+export class HabitDetailResponseDto extends createZodDto(habitDetailResponseSchema, { codec: true }) { }
