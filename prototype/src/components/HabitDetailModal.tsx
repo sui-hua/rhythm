@@ -185,41 +185,38 @@ export const HabitDetailModal: React.FC<HabitDetailModalProps> = ({
         </div>
 
         {/* 顶部标题栏 */}
-        <div className="flex items-center justify-between pb-0.5 shrink-0">
+        <div className="space-y-1 pb-0.5 shrink-0">
           <h2 className="text-[18px] font-bold tracking-tight text-zinc-900 leading-tight">
             {habit.title}
           </h2>
+          <p className="text-xs font-medium text-zinc-400">
+            {[habit.frequency, habit.time, habit.duration ? `${habit.duration}分钟` : null]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
         </div>
 
-        {/* 4 维指标微卡片（无冗余大标题，紧凑精致） */}
-        <div className="grid grid-cols-2 gap-2.5 shrink-0">
-          <div className="bg-zinc-50 border border-zinc-200/60 p-2.5 rounded-2xl flex flex-col justify-between">
+        {/* 3 维指标通栏条（居中对称，与下方月历卡片同宽） */}
+        <div className="bg-zinc-50/70 border border-zinc-200/70 rounded-2xl grid grid-cols-3 divide-x divide-zinc-200/60 py-3 shrink-0">
+          <div className="flex flex-col items-center justify-center px-2">
             <span className="text-[10.5px] font-medium text-zinc-400">本月打卡</span>
-            <div className="flex items-baseline gap-1 mt-0.5">
+            <div className="flex items-baseline gap-0.5 mt-0.5">
               <span className="text-xl font-bold font-mono text-zinc-900">{monthCompletedCount}</span>
               <span className="text-[11px] text-zinc-500 font-medium">天</span>
             </div>
           </div>
 
-          <div className="bg-zinc-50 border border-zinc-200/60 p-2.5 rounded-xl flex flex-col justify-between">
+          <div className="flex flex-col items-center justify-center px-2">
             <span className="text-[10.5px] font-medium text-zinc-400">当前连击</span>
-            <div className="flex items-baseline gap-1 mt-0.5">
+            <div className="flex items-baseline gap-0.5 mt-0.5">
               <span className="text-xl font-bold font-mono text-zinc-900">{habit.streak}</span>
               <span className="text-[11px] text-zinc-500 font-medium">天</span>
             </div>
           </div>
 
-          <div className="bg-zinc-50 border border-zinc-200/60 p-2.5 rounded-xl flex flex-col justify-between">
-            <span className="text-[10.5px] font-medium text-zinc-400">完成率</span>
-            <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="text-xl font-bold font-mono text-zinc-900">{habit.completionRate}</span>
-              <span className="text-[11px] text-zinc-500 font-medium">%</span>
-            </div>
-          </div>
-
-          <div className="bg-zinc-50 border border-zinc-200/60 p-2.5 rounded-xl flex flex-col justify-between">
-            <span className="text-[10.5px] font-medium text-zinc-400">年度总计</span>
-            <div className="flex items-baseline gap-1 mt-0.5">
+          <div className="flex flex-col items-center justify-center px-2">
+            <span className="text-[10.5px] font-medium text-zinc-400">累计打卡</span>
+            <div className="flex items-baseline gap-0.5 mt-0.5">
               <span className="text-xl font-bold font-mono text-zinc-900">{habit.totalYear}</span>
               <span className="text-[11px] text-zinc-500 font-medium">天</span>
             </div>

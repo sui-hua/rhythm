@@ -39,8 +39,7 @@ export interface Habit {
   isArchived?: boolean
   completedToday: boolean
   completedDays: string[] // 'YYYY-MM-DD' list of completed dates
-  totalYear: number // 年度总打卡天数
-  completionRate: number // 周期完成率 (%)
+  totalYear: number // 累计打卡天数
   logs: HabitLog[]
 }
 

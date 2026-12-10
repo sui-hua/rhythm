@@ -291,7 +291,6 @@ export function App() {
         completedToday: false,
         completedDays: [],
         totalYear: 0,
-        completionRate: 0,
         logs: []
       }
       setHabits((prev) => [...prev, newHabit])

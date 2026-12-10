@@ -55,7 +55,6 @@ export const INITIAL_HABITS: Habit[] = [
       '2026-05-11'
     ],
     totalYear: 45,
-    completionRate: 91,
     logs: [
       { id: 1, date: '2026-05-11', time: '07:15', note: '完成《思考，快与慢》第4章' },
       { id: 2, date: '2026-05-10', time: '07:30', note: '晨间专注阅读' },
@@ -75,7 +74,6 @@ export const INITIAL_HABITS: Habit[] = [
     completedToday: false,
     completedDays: ['2026-05-02', '2026-05-04', '2026-05-07', '2026-05-09'],
     totalYear: 28,
-    completionRate: 67,
     logs: [
       { id: 11, date: '2026-05-09', time: '17:30', note: '户外 5km，配速 5:25' },
       { id: 12, date: '2026-05-07', time: '18:00' },
@@ -102,7 +100,6 @@ export const INITIAL_HABITS: Habit[] = [
       '2026-05-11'
     ],
     totalYear: 32,
-    completionRate: 80,
     logs: [
       { id: 21, date: '2026-05-11', time: '08:00', note: '呼吸觉察练习' },
       { id: 22, date: '2026-05-10', time: '08:15' },
