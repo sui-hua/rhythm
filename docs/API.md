@@ -200,7 +200,7 @@
 
 ### 5.2 获取习惯详情
 - **GET** `/api/habits/:id`
-- **说明**：返回单条习惯完整配置及动态统计指标（`streak`、`completedCount`、`completionRate`）。
+- **说明**：返回单条习惯完整配置及动态统计指标（`streak`、`completedCount`）。
 - **响应** (200)：
   ```json
   {
@@ -212,14 +212,12 @@
     "duration": 30,
     "archived": false,
     "streak": 11,
-    "completedCount": 45,
-    "completionRate": 91
+    "completedCount": 45
   }
   ```
 - **字段说明**：
   - `streak`：当前连续打卡次数（按习惯重复周期从最近应打卡日往前统计）
   - `completedCount`：累计打卡总次数
-  - `completionRate`：周期完成率（`0~100`，百分比整数；近 30 天或习惯创建至今内 `按计划完成次数 / 应完成次数`）
 
 ### 5.3 新建习惯
 - **POST** `/api/habits`
@@ -282,55 +280,44 @@
 - **DELETE** `/api/habits/:id`
 
 ### 5.7 习惯打卡
-- **POST** `/api/habits/:id/checkin`
-- **请求体**（全部字段可选，`date` 不传默认当天，按日幂等）：
+- **POST** `/api/habits/:id/logs`
+- **请求体**（`remark` 可选）：
   ```json
   {
     "date": "2026-05-11",
     "remark": "呼吸觉察练习"
   }
   ```
-- **响应** (200)：
+- **响应** (201)：
   ```json
   {
-    "log": {
-      "id": "uuid",
-      "date": "2026-05-11",
-      "remark": "呼吸觉察练习"
-    },
-    "streak": 12,
-    "completedCount": 46
+    "id": "uuid",
+    "date": "2026-05-11",
+    "remark": "呼吸觉察练习"
   }
   ```
 - **字段说明**：
-  - `date`：打卡日期（`YYYY-MM-DD`，不传默认当天）
-  - `remark`：打卡心得备注
-  - `streak` / `completedCount`：打卡后重算的最新连击次数与累计打卡总次数
+  - `remark`：打卡心得备注（可为 `null`）
 
-### 5.8 取消某天打卡
-- **DELETE** `/api/habits/:id/checkin`
-- **Query 参数**：`date`: `YYYY-MM-DD`
+### 5.8 取消打卡
+- **DELETE** `/api/habits/logs/:id`
+- **路径参数**：`id`: 打卡记录 ID
 
 ### 5.9 获取习惯月度打卡明细
 - **GET** `/api/habits/:id/logs`
 - **Query 参数**：`month`: `YYYY-MM`（如 `2026-05`）
 - **响应** (200)：
   ```json
-  {
-    "month": "2026-05",
-    "completedDays": ["2026-05-01", "2026-05-02", "2026-05-11"],
-    "logs": [
-      {
-        "id": "uuid",
-        "date": "2026-05-11",
-        "remark": "呼吸觉察练习"
-      }
-    ]
-  }
+  [
+    {
+      "id": "uuid",
+      "date": "2026-05-11",
+      "remark": "呼吸觉察练习"
+    }
+  ]
   ```
 - **字段说明**：
-  - `completedDays`：该月已打卡日期字符串数组（用于月历热力点亮）
-  - `logs`：该月打卡记录明细列表（按日期倒序）
+  - 返回该月打卡记录明细列表（按日期倒序），前端可用于点亮月历与查看每日备注
 
 ---
 

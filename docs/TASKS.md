@@ -77,18 +77,18 @@
 ## 阶段 4：习惯模块 (HabitModule)
 
 ### 4.1 习惯管理
-- [ ] 基于 `zod` 定义习惯入参规则（校验 `HabitRepeatType` 枚举与 `repeatDays` 数组范围）
-- [ ] `GET /api/habits`：查询当前用户全部习惯列表及累计打卡次数 `completedCount`
-- [ ] `GET /api/habits/:id`：查询单条习惯详情，动态计算 `streak`、`completedCount`、`completionRate`
-- [ ] `POST /api/habits`：新建习惯，设定重复规则（`repeatType`、`repeatDays`）与排期时长
-- [ ] `PATCH /api/habits/:id`：编辑习惯配置
-- [ ] `PATCH /api/habits/:id/archive`：归档 / 取消归档习惯（`archived`）
-- [ ] `DELETE /api/habits/:id`：删除习惯及其所有历史打卡记录
+- [x] 基于 `zod` 定义习惯入参规则（校验 `HabitRepeatType` 枚举与 `repeatDays` 数组范围）
+- [x] `GET /api/habits`：查询当前用户全部习惯列表及累计打卡次数 `completedCount`
+- [x] `GET /api/habits/:id`：查询单条习惯详情，动态计算 `streak`、`completedCount`
+- [x] `POST /api/habits`：新建习惯，设定重复规则（`repeatType`、`repeatDays`）与排期时长
+- [x] `PATCH /api/habits/:id`：编辑习惯配置
+- [x] `PATCH /api/habits/:id/archive`：归档 / 取消归档习惯（`archived`）
+- [x] `DELETE /api/habits/:id`：删除习惯及其所有历史打卡记录
 
 ### 4.2 习惯打卡与月度明细
-- [ ] `POST /api/habits/:id/checkin`：按日幂等打卡（可选传 `date`、`remark`，默认当天），返回打卡记录及最新 `streak`、`completedCount`
-- [ ] `DELETE /api/habits/:id/checkin?date=YYYY-MM-DD`：取消指定日期打卡
-- [ ] `GET /api/habits/:id/logs?month=YYYY-MM`：查询习惯指定月份的打卡日期列表（`completedDays`）与明细记录（`logs`）
+- [x] `POST /api/habits/:id/logs`：习惯打卡（传入 `date`，可选传 `remark`），返回 `{ id, date, remark }`
+- [x] `DELETE /api/habits/logs/:id`：取消打卡记录
+- [x] `GET /api/habits/:id/logs?month=YYYY-MM`：查询习惯指定月份打卡明细列表 `[{ id, date, remark }]`
 
 ---
 
