@@ -233,12 +233,34 @@
     "duration": 45
   }
   ```
-- **响应** (201)：返回新建习惯对象（同列表项结构，`completedCount` 为 `0`）
+- **响应** (201)：
+  ```json
+  {
+    "id": "uuid",
+    "title": "跑步健身 5km",
+    "repeatType": "WEEKLY",
+    "repeatDays": [1, 3, 5],
+    "time": "17:30",
+    "duration": 45,
+    "archived": false
+  }
+  ```
 
 ### 5.4 编辑习惯
 - **PATCH** `/api/habits/:id`
 - **请求体**：Partial 更新字段（`title`、`repeatType`、`repeatDays`、`time`、`duration`）
-- **响应** (200)：返回更新后的习惯对象（同列表项结构）
+- **响应** (200)：
+  ```json
+  {
+    "id": "uuid",
+    "title": "跑步健身 5km",
+    "repeatType": "WEEKLY",
+    "repeatDays": [1, 3, 5],
+    "time": "17:30",
+    "duration": 45,
+    "archived": false
+  }
+  ```
 
 ### 5.5 归档 / 取消归档习惯
 - **PATCH** `/api/habits/:id/archive`
@@ -431,7 +453,16 @@
     "completed": true
   }
   ```
-- **响应** (200)：返回该项状态及父级目标更新后的 `progress`
+- **响应** (200)：
+  ```json
+  {
+    "id": "uuid",
+    "completed": true,
+    "progress": 75
+  }
+  ```
+- **字段说明**：
+  - `progress`：所属父级目标重算后的总完成进度百分比（`0~100`）
 
 ---
 
