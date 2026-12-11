@@ -17,7 +17,7 @@ GET {{baseUrl}}/habits
 Authorization: Bearer {{token}}
 
 ### 查询习惯详情
-GET {{baseUrl}}/habits/f30befa3-a68d-4a09-acdc-25a87dd4bf18
+GET {{baseUrl}}/habits/{{habit.response.body.data.id}}
 Authorization: Bearer {{token}}
 
 ### 修改习惯
