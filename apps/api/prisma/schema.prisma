@@ -9,12 +9,12 @@ datasource db {
 
 /// 用户
 model SysUser {
-  id              String            @id @default(uuid()) @db.Uuid
-  phone           String            @unique
-  passwordHash    String            @map("password_hash")
+  id              String           @id @default(uuid()) @db.Uuid
+  phone           String           @unique
+  passwordHash    String           @map("password_hash")
   name            String?
-  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz
   tasks           Task[]
   habits          Habit[]
   habitLogs       HabitLog[]
@@ -45,16 +45,16 @@ model Category {
 
 /// 任务
 model Task {
-  id        String    @id @default(uuid()) @db.Uuid
-  userId    String    @map("user_id") @db.Uuid
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
   title     String
-  date      DateTime  @db.Date
-  time      DateTime  @db.Time
+  date      DateTime @db.Date
+  time      DateTime @db.Time
   duration  Int
-  completed Boolean   @default(false)
-  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz
-  user      SysUser   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  user      SysUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, date])
   @@index([userId, completed])
@@ -105,57 +105,43 @@ model HabitLog {
   @@map("habit_log")
 }
 
-enum GoalStatus {
-  ACTIVE    @map("active")
-  COMPLETED @map("completed")
-  ARCHIVED  @map("archived")
-
-  @@map("goal_status")
-}
-
 /// 目标
 model Goal {
   id                    String      @id @default(uuid()) @db.Uuid
   userId                String      @map("user_id") @db.Uuid
   categoryId            String?     @map("category_id") @db.Uuid
   title                 String
-  description           String?
-  year                  DateTime?   @db.Date
   startMonth            Int         @map("start_month")
   endMonth              Int         @map("end_month")
-  time                  DateTime?   @db.Time
-  duration              Int?
-  carryOverLookbackDays Int         @map("carry_over_lookback_days")
-  priority              Int?        @default(0)
-  status                GoalStatus  @default(ACTIVE)
+  time                  DateTime    @db.Time
+  duration              Int
+  carryOverLookbackDays Int         @default(0) @map("carry_over_lookback_days")
   createdAt             DateTime    @default(now()) @map("created_at") @db.Timestamptz
   updatedAt             DateTime    @updatedAt @map("updated_at") @db.Timestamptz
   user                  SysUser     @relation(fields: [userId], references: [id], onDelete: Cascade)
   category              Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   months                GoalMonth[]
 
-  @@index([userId, status])
+  @@index([userId])
   @@map("goal")
 }
 
 /// 月目标
 model GoalMonth {
-  id          String     @id @default(uuid()) @db.Uuid
-  goalId      String     @map("goal_id") @db.Uuid
-  userId      String     @map("user_id") @db.Uuid
-  title       String
-  description String?
-  month       DateTime?  @db.Date
-  time        DateTime?  @db.Time
-  duration    Int?
-  priority    Int?       @default(0)
-  status      GoalStatus @default(ACTIVE)
-  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz
-  goal        Goal       @relation(fields: [goalId], references: [id], onDelete: Cascade)
-  user        SysUser    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  days        GoalDay[]
+  id        String    @id @default(uuid()) @db.Uuid
+  goalId    String    @map("goal_id") @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  month     Int
+  title     String
+  time      DateTime  @db.Time
+  duration  Int
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  goal      Goal      @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  user      SysUser   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  days      GoalDay[]
 
+  @@unique([goalId, month])
   @@index([goalId])
   @@index([userId])
   @@map("goal_month")
@@ -163,20 +149,18 @@ model GoalMonth {
 
 /// 日目标
 model GoalDay {
-  id          String     @id @default(uuid()) @db.Uuid
-  goalMonthId String?    @map("goal_month_id") @db.Uuid
-  userId      String     @map("user_id") @db.Uuid
+  id          String    @id @default(uuid()) @db.Uuid
+  goalMonthId String    @map("goal_month_id") @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
   title       String
-  description String?
-  date        DateTime   @db.Date
-  time        DateTime?  @db.Time
-  duration    Int?
-  priority    Int?       @default(0)
-  status      GoalStatus @default(ACTIVE)
-  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz
-  goalMonth   GoalMonth? @relation(fields: [goalMonthId], references: [id], onDelete: Cascade)
-  user        SysUser    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date        DateTime  @db.Date
+  time        DateTime  @db.Time
+  duration    Int
+  completed   Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  goalMonth   GoalMonth @relation(fields: [goalMonthId], references: [id], onDelete: Cascade)
+  user        SysUser   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, date])
   @@index([goalMonthId])
