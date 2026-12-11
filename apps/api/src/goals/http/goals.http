@@ -9,7 +9,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "title": "掌握现代化全栈与 AI 架构",
+  "title": "测试创建目标",
   "startMonth": 5,
   "endMonth": 8,
   "time": "09:00",
@@ -25,57 +25,57 @@ Authorization: Bearer {{token}}
 GET {{baseUrl}}/goals/{{goalId}}
 Authorization: Bearer {{token}}
 
-### 4. 获取月度目标列表
+### 4. 修改目标
+PATCH {{baseUrl}}/goals/{{goalId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "测试修改目标",
+  "startMonth": 6,
+  "endMonth": 9
+}
+
+### 5. 获取月度目标列表
 # @name goalMonths
 GET {{baseUrl}}/goals/{{goalId}}/months
 Authorization: Bearer {{token}}
 
-### 5. 编辑月度目标
+### 6. 修改月度目标
 PATCH {{baseUrl}}/goals/months/{{monthId}}
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "title": "完成高保真原型交互演进",
+  "title": "测试修改月度目标",
   "time": "10:00",
   "duration": 60
 }
 
-### 6. 新建日度目标
+### 7. 新建日度目标
 # @name createGoalDay
 POST {{baseUrl}}/goals/months/{{monthId}}/days
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "date": "2026-05-11",
-  "title": "习惯与目标新增弹窗对齐",
+  "date": "2026-06-11",
+  "title": "新增日度目标",
   "time": "09:00",
   "duration": 45
 }
 
-### 7. 获取日度目标列表
+### 8. 获取日度目标列表
 GET {{baseUrl}}/goals/months/{{monthId}}/days
 Authorization: Bearer {{token}}
 
-### 8. 切换日度目标完成状态
+### 9. 切换日度目标完成状态
 PATCH {{baseUrl}}/goals/days/{{dayId}}/toggle
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "completed": true
-}
-
-### 9. 编辑目标（同步调整起止月份）
-PATCH {{baseUrl}}/goals/{{goalId}}
-Authorization: Bearer {{token}}
-Content-Type: application/json
-
-{
-  "title": "掌握现代化全栈与 AI 架构（修订）",
-  "startMonth": 6,
-  "endMonth": 9
 }
 
 ### 10. 删除目标
