@@ -21,13 +21,9 @@ export class HabitsService {
     return this.prisma.habit.create({
       data: {
         ...createHabitDto,
-        user: {
-          connect: {
-            id: this.userContext.getUserId()
-          }
-        }
-      }
-    })
+        userId: this.userContext.getUserId(),
+      },
+    });
   }
 
   async findAll() {

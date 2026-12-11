@@ -14,12 +14,8 @@ export class CategoriesService {
     return this.prisma.category.create({
       data: {
         ...createCategoryDto,
-        user: {
-          connect: {
-            id: this.userContext.getUserId()
-          }
-        }
-      }
+        userId: this.userContext.getUserId(),
+      },
     });
   }
 
