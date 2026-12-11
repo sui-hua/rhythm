@@ -5,6 +5,7 @@ import { UsersModule } from './users/users.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { HabitsModule } from './habits/habits.module.js';
 import { TasksModule } from './tasks/tasks.module.js';
+import { GoalsModule } from './goals/goals.module.js';
 
 @Module({
   imports: [
@@ -16,7 +17,8 @@ import { TasksModule } from './tasks/tasks.module.js';
     UsersModule,
     CategoriesModule,
     HabitsModule,
-    TasksModule
+    TasksModule,
+    GoalsModule
   ],
 })
 export class AppModule { }
