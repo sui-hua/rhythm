@@ -331,26 +331,35 @@
     {
       "id": "uuid",
       "title": "掌握现代化全栈与 AI 架构",
-      "categoryId": "uuid",
-      "category": {
-        "id": "uuid",
-        "name": "学习"
-      },
-      "progress": 60,
-      "startMonth": 5,
-      "endMonth": 8,
-      "time": "09:00",
-      "duration": 45,
-      "carryOverLookbackDays": 3
+      "progress": 60
     }
   ]
   ```
 - **字段说明**：
   - `progress`：目标总体进度百分比（`0~100`，由名下所有日度目标 `已完成数 / 总数` 计算）
+
+### 6.2 获取目标详情
+- **GET** `/api/goals/:id`
+- **说明**：返回单条目标完整配置（用于编辑弹窗回显）。
+- **响应** (200)：
+  ```json
+  {
+    "id": "uuid",
+    "title": "掌握现代化全栈与 AI 架构",
+    "categoryId": "uuid",
+    "startMonth": 5,
+    "endMonth": 8,
+    "time": "09:00",
+    "duration": 45,
+    "carryOverLookbackDays": 3
+  }
+  ```
+- **字段说明**：
+  - `categoryId`：所属分类 ID（可为 `null`）
   - `startMonth` / `endMonth`：目标周期起止月份（`1~12`）
   - `carryOverLookbackDays`：跨天自动结转回溯天数（过去 N 天内未完成的日度目标顺延展示到今日日程，`0` 表示不结转）
 
-### 6.2 新建目标
+### 6.3 新建目标
 - **POST** `/api/goals`
 - **说明**：创建目标并按 `startMonth` ~ `endMonth` 自动初始化对应月度目标节点。
 - **请求体**：
@@ -367,16 +376,16 @@
   ```
 - **响应** (201)：返回新建目标对象
 
-### 6.3 编辑目标
+### 6.4 编辑目标
 - **PATCH** `/api/goals/:id`
 - **说明**：编辑目标配置；若变更了 `startMonth` / `endMonth`，同步增减对应月度目标节点。
 - **请求体**：Partial 更新字段
 - **响应** (200)：返回更新后的目标对象
 
-### 6.4 删除目标
+### 6.5 删除目标
 - **DELETE** `/api/goals/:id`
 
-### 6.5 获取月度目标列表
+### 6.6 获取月度目标列表
 - **GET** `/api/goals/:goalId/months`
 - **响应** (200)：
   ```json
@@ -395,13 +404,13 @@
   - `month`：月份序号（`1~12`）
   - `progress`：本月日度目标完成进度百分比（`0~100`）
 
-### 6.6 编辑月度目标
-- **PATCH** `/api/goal-months/:id`
+### 6.7 编辑月度目标
+- **PATCH** `/api/goals/months/:id`
 - **请求体**：Partial 更新字段（`title`、`time`、`duration`）
 - **响应** (200)：返回更新后的月度目标对象
 
-### 6.7 获取日度目标列表
-- **GET** `/api/goal-months/:monthId/days`
+### 6.8 获取日度目标列表
+- **GET** `/api/goals/months/:monthId/days`
 - **响应** (200)：
   ```json
   [
@@ -419,8 +428,8 @@
 - **字段说明**：
   - `day`：日号（`1~31`，由 `date` 提取，用于行动清单简洁展示）
 
-### 6.8 新建日度目标
-- **POST** `/api/goal-months/:monthId/days`
+### 6.9 新建日度目标
+- **POST** `/api/goals/months/:monthId/days`
 - **请求体**：
   ```json
   {
@@ -432,8 +441,8 @@
   ```
 - **响应** (201)：返回新建日度目标对象
 
-### 6.9 切换日度目标完成状态
-- **PATCH** `/api/goal-days/:id/toggle`
+### 6.10 切换日度目标完成状态
+- **PATCH** `/api/goals/days/:id/toggle`
 - **请求体**：
   ```json
   {
@@ -533,7 +542,7 @@
 ### 9.1 获取指定日期聚合日程
 - **GET** `/api/schedule`
 - **Query 参数**：`date`: 可选，`YYYY-MM-DD`，不传默认当天
-- **说明**：聚合指定日期的 `tasks`、命中当日重复规则且未归档的 `habits`（附带当日打卡状态 `completed`），以及当日（含回溯结转期内未完成的）`goalDays`；增删改仍各自调用 `/tasks`、`/habits`、`/goal-days`。
+- **说明**：聚合指定日期的 `tasks`、命中当日重复规则且未归档的 `habits`（附带当日打卡状态 `completed`），以及当日（含回溯结转期内未完成的）`goalDays`；增删改仍各自调用 `/tasks`、`/habits`、`/goals/days`。
 - **响应** (200)：
   ```json
   {

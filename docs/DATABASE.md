@@ -145,20 +145,16 @@ erDiagram
 | `user_id` | `uuid` | NO | - | 用户ID |
 | `category_id` | `uuid` | YES | - | 分类ID |
 | `title` | `text` | NO | - | 目标名称 |
-| `description` | `text` | YES | - | 目标描述 |
-| `year` | `date` | YES | - | 所属年份 |
-| `start_month` | `integer` | NO | - | 起始月份 |
-| `end_month` | `integer` | NO | - | 结束月份 |
+| `start_month` | `integer` | NO | - | 起始月份(1~12) |
+| `end_month` | `integer` | NO | - | 结束月份(1~12) |
 | `time` | `time without time zone` | NO | - | 排期时间 |
 | `duration` | `integer` | NO | - | 执行时长(分钟) |
-| `carry_over_lookback_days` | `integer` | NO | - | 顺延回溯天数 |
-| `priority` | `integer` | YES | `0` | 优先级 |
-| `status` | `goal_status` | NO | `'active'` | 状态(active/completed/archived) |
+| `carry_over_lookback_days` | `integer` | NO | `0` | 顺延回溯天数 |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
 | `updated_at` | `timestamptz` | NO | `now()` | 更新时间 |
 
 - **约束**：`FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`, `FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE SET NULL`
-- **索引**：`INDEX(user_id, status)`
+- **索引**：`INDEX(user_id)`
 
 #### 5.2 `goal_month` 月度目标表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
@@ -166,32 +162,27 @@ erDiagram
 | `id` | `uuid` | NO | `gen_random_uuid()` | 月度目标ID |
 | `goal_id` | `uuid` | NO | - | 目标ID |
 | `user_id` | `uuid` | NO | - | 用户ID |
-| `title` | `text` | NO | - | 月度目标名称 |
-| `description` | `text` | YES | - | 月度目标描述 |
-| `month` | `date` | YES | - | 所属月份 |
+| `month` | `integer` | NO | - | 月份序号(1~12) |
+| `title` | `text` | NO | `''` | 月度目标名称 |
 | `time` | `time without time zone` | NO | - | 排期时间 |
 | `duration` | `integer` | NO | - | 执行时长(分钟) |
-| `priority` | `integer` | YES | `0` | 优先级 |
-| `status` | `goal_status` | NO | `'active'` | 状态(active/completed/archived) |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
 | `updated_at` | `timestamptz` | NO | `now()` | 更新时间 |
 
-- **约束**：`FOREIGN KEY (goal_id) REFERENCES goal(id) ON DELETE CASCADE`, `FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`
+- **约束**：`FOREIGN KEY (goal_id) REFERENCES goal(id) ON DELETE CASCADE`, `FOREIGN KEY (user_id) REFERENCES sys_user(id) ON DELETE CASCADE`, `UNIQUE(goal_id, month)`
 - **索引**：`INDEX(goal_id)`、`INDEX(user_id)`
 
 #### 5.3 `goal_day` 日度目标表
 | 列名 | 类型 | 可空 | 默认值 | 说明 |
 | :--- | :--- | :---: | :--- | :--- |
 | `id` | `uuid` | NO | `gen_random_uuid()` | 日度目标ID |
-| `goal_month_id` | `uuid` | YES | - | 月度目标ID |
+| `goal_month_id` | `uuid` | NO | - | 月度目标ID |
 | `user_id` | `uuid` | NO | - | 用户ID |
 | `title` | `text` | NO | - | 日度目标名称 |
-| `description` | `text` | YES | - | 日度目标描述 |
 | `date` | `date` | NO | - | 执行日期 |
 | `time` | `time without time zone` | NO | - | 排期时间 |
 | `duration` | `integer` | NO | - | 执行时长(分钟) |
-| `priority` | `integer` | YES | `0` | 优先级 |
-| `status` | `goal_status` | NO | `'active'` | 状态(active/completed/archived) |
+| `completed` | `boolean` | NO | `false` | 是否完成 |
 | `created_at` | `timestamptz` | NO | `now()` | 创建时间 |
 | `updated_at` | `timestamptz` | NO | `now()` | 更新时间 |
 

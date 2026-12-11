@@ -95,18 +95,19 @@
 ## 阶段 5：目标模块 (GoalModule)
 
 ### 5.1 目标管理（第一层）
-- [ ] 基于 `zod` 定义目标入参规则（`CreateGoalDto`、`UpdateGoalDto`）
-- [ ] `GET /api/goals`：获取目标列表及所属分类，后端聚合计算目标完成进度 `progress`
-- [ ] `POST /api/goals`：新建目标（`title`、`categoryId`、`startMonth`、`endMonth`、`time`、`duration`、`carryOverLookbackDays`），并按起止月份自动初始化月度目标
-- [ ] `PATCH /api/goals/:id`：编辑目标配置，月份变更时同步调整月度目标
-- [ ] `DELETE /api/goals/:id`：删除目标，级联删除月度目标与日度目标
+- [x] 基于 `zod` 定义目标入参规则（`CreateGoalDto`、`UpdateGoalDto`）
+- [x] `GET /api/goals`：获取目标列表，后端聚合计算目标完成进度 `progress`
+- [x] `GET /api/goals/:id`：获取单条目标详情配置（用于编辑弹窗回显）
+- [x] `POST /api/goals`：新建目标（`title`、`categoryId`、`startMonth`、`endMonth`、`time`、`duration`、`carryOverLookbackDays`），并按起止月份自动初始化月度目标
+- [x] `PATCH /api/goals/:id`：编辑目标配置，月份变更时同步调整月度目标
+- [x] `DELETE /api/goals/:id`：删除目标，级联删除月度目标与日度目标
 
 ### 5.2 月度目标与日度目标（第二、三层）
-- [ ] `GET /api/goals/:goalId/months`：获取某目标的月度目标列表及各月进度 `progress`
-- [ ] `PATCH /api/goal-months/:id`：编辑月度目标标题与排期
-- [ ] `GET /api/goal-months/:monthId/days`：获取某月度目标下的日度目标列表
-- [ ] `POST /api/goal-months/:monthId/days`：新建日度目标
-- [ ] `PATCH /api/goal-days/:id/toggle`：切换日度目标完成状态，并返回父级目标更新后的 `progress`
+- [x] `GET /api/goals/:goalId/months`：获取某目标的月度目标列表及各月进度 `progress`
+- [x] `PATCH /api/goals/months/:id`：编辑月度目标标题与排期
+- [x] `GET /api/goals/months/:monthId/days`：获取某月度目标下的日度目标列表
+- [x] `POST /api/goals/months/:monthId/days`：新建日度目标
+- [x] `PATCH /api/goals/days/:id/toggle`：切换日度目标完成状态，并返回父级目标更新后的 `progress`
 
 ---
 
